@@ -561,9 +561,9 @@ async function init() {
   renderPostseason();
   const failed = results[1].status === 'rejected';
   $('#status').textContent = failed
-    ? 'The live schedule could not load. Saved schedule is from Nov. 22, 2026; confirm later changes with the coach.'
+    ? 'The live schedule could not load. Confirm later changes with the coach.'
     : !TEAM_CONFIG.scheduleCsvUrl
-      ? 'Schedule from Coach Eberth’s Nov. 22, 2026 update · All times Pacific · Confirm later changes with the coach.'
+      ? 'Schedule updated Nov. 28, 2026 · All times Pacific · Confirm later changes with the coach.'
       : 'Live schedule · All times Pacific · Refresh for the latest changes.';
   $('#editor').hidden = false;
   const editorLink = el('a', 'Sign in to post updates', 'text-button');

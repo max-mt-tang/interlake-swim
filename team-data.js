@@ -189,13 +189,57 @@ const LOCAL_EVENTS = [
   },
   {
     "published": "TRUE",
+    "date": "2026-12-07",
+    "time": "19:30",
+    "end_time": "21:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Monday · 7:30–9:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2026-12-08",
+    "time": "19:30",
+    "end_time": "21:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Tuesday · 7:30–9:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2026-12-09",
+    "time": "19:30",
+    "end_time": "21:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Wednesday · 7:30–9:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
     "date": "2026-12-10",
     "time": "15:00",
-    "end_time": "",
+    "end_time": "17:00",
     "type": "Dual meet",
     "title": "Interlake vs. Renton",
     "location": "Hazen Pool",
-    "notes": "Thursday · 3:00 PM.",
+    "notes": "Thursday · 3:00–5:00 PM meet at Hazen Pool in Renton. No swim practice at Edgebrook that day.",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2026-12-11",
+    "time": "19:30",
+    "end_time": "21:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Friday · 7:30–9:00 PM",
     "link": ""
   },
   {
