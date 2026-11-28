@@ -55,5 +55,19 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update: if false;
     }
+    // Public swim results are imported by an administrator. The site never
+    // writes them from a browser. Each document holds one small JSON shard.
+    match /bestSearch/{shard} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /bestDetails/{shard} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /bestStandards/{document} {
+      allow read: if true;
+      allow write: if false;
+    }
   }
 }
