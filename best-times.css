@@ -22,14 +22,24 @@
 .best-profile-header { display:flex; justify-content:space-between; gap:20px; align-items:start; }
 .best-profile-header h2 { margin:0 0 4px; }
 .best-back { border:0; padding:7px 0; background:none; color:var(--blue); font-weight:700; }
+.best-standards-controls { margin-top:18px; padding:16px 18px; border:1px solid #d8e3e9; border-radius:9px; background:#f4f8fa; }
+.best-standards-controls label { display:inline-block; margin-right:10px; font-weight:750; }
+.best-standards-controls select { min-height:38px; padding:5px 30px 5px 10px; border:1px solid #b9cbd5; border-radius:6px; background:white; color:var(--navy); font:inherit; }
+.best-standards-controls p { margin:10px 0 0; color:var(--muted); font-size:13px; }
 .best-table-wrap { margin-top:24px; overflow-x:auto; }
 .best-table-wrap h3 { margin-bottom:10px; }
-.best-table { width:100%; min-width:540px; border-collapse:collapse; text-align:left; }
+.best-table { width:100%; min-width:1180px; border-collapse:collapse; text-align:left; }
 .best-table th,.best-table td { padding:11px 13px; border-bottom:1px solid var(--line); white-space:nowrap; }
 .best-table th { background:#eaf2f6; color:var(--navy); font-size:13px; }
+.best-table th.school-cut { background:#fff0ca; }
+.best-table td.school-cut { background:#fffaf0; }
 .best-table td:first-child { font-weight:700; }
 .best-table .met { color:#087657; font-weight:750; }
 .best-table .unmet { color:var(--muted); }
+.best-team-rules { margin-top:26px; }
+.best-team-rules summary { width:max-content; max-width:100%; color:var(--blue); font-weight:750; cursor:pointer; }
+.best-team-rules .best-table { min-width:750px; }
+.best-team-rules p { color:var(--muted); font-size:13px; }
 .best-note,.best-source { max-width:900px; margin-top:28px; color:var(--muted); font-size:13px; }
 .best-source { margin-top:45px; }
 @media(max-width:700px) { .header-inner { min-height:76px; } .brand img { width:140px; height:auto; } .brand-sport { display:none; } .best-nav { gap:10px; font-size:12px; } .best-page { padding-top:36px; } .best-profile { padding:18px; } .best-profile-header { flex-direction:column; } }

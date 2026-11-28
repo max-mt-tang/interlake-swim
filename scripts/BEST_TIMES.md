@@ -22,3 +22,15 @@ one entry in `catalog` and `cuts`, so adding another meet does not change the
 swimmer data shape. The source page and official PDF URL are stored with each
 standard. Best Times compares an all-time PB with the cut; it does not decide
 meet eligibility or qualifying-period compliance.
+
+For school cuts, use the supplied workbook's **Qual Times** worksheet:
+
+```sh
+python3 scripts/add-school-standards.py --workbook '/path/to/qualifying-times.xlsx' --standards data/best-standards.json
+python3 scripts/import-bests.py --shards /private/tmp/interlake-pns-shards --standards data/best-standards.json --standards-only
+```
+
+The school cutoff table defaults to Interlake's 3A classification. The user can
+select 1A/2A or 4A. The workbook has numeric cuts for individual events in
+short course yards. Its relay, diving and 1A/2A KingCo entry limits are not
+personal best times; the page explains those limits separately.

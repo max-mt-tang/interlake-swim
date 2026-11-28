@@ -8,12 +8,17 @@ const profile = document.querySelector("#best-profile");
 const profileName = document.querySelector("#best-name");
 const profileTeam = document.querySelector("#best-team");
 const tables = document.querySelector("#best-tables");
+const schoolClass = document.querySelector("#school-class");
+const schoolCutNote = document.querySelector("#school-cut-note");
+const teamRulesBody = document.querySelector("#best-team-rules-body");
 const strokeNames = { 1: "Freestyle", 2: "Backstroke", 3: "Breaststroke", 4: "Butterfly", 5: "Individual medley" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
 let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
 let currentResults = [];
+let currentSwimmer = null;
+let currentStandards = null;
 
 function normalize(value) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -64,6 +69,10 @@ async function standards() {
   return standardsPromise;
 }
 
+function visibleStandards(data) {
+  return (data?.catalog || []).filter((item) => !item.schoolClass || item.schoolClass === schoolClass.value);
+}
+
 function renderTable(course, entries, data) {
   const wrap = document.createElement("section");
   wrap.className = "best-table-wrap";
@@ -75,15 +84,20 @@ function renderTable(course, entries, data) {
   const head = document.createElement("thead");
   const header = document.createElement("tr");
   for (const label of ["Event", "Best time", "Date"]) cell(header, "th", label);
-  for (const item of data?.catalog || []) {
+  for (const item of visibleStandards(data)) {
     const th = document.createElement("th");
-    const link = document.createElement("a");
-    link.href = item.source;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = item.shortName + " ↗";
-    link.title = item.name;
-    th.append(link);
+    if (item.schoolClass) th.className = "school-cut";
+    th.title = item.name;
+    if (item.source) {
+      const link = document.createElement("a");
+      link.href = item.source;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.shortName + " ↗";
+      th.append(link);
+    } else {
+      th.textContent = item.shortName;
+    }
     header.append(th);
   }
   head.append(header);
@@ -95,16 +109,45 @@ function renderTable(course, entries, data) {
     cell(row, "td", `${distance} ${strokeNames[stroke]}`);
     cell(row, "td", formattedTime(best.centiseconds));
     cell(row, "td", best.date);
-    for (const standard of data?.catalog || []) {
+    for (const standard of visibleStandards(data)) {
       const cut = data.cuts?.[standard.id]?.[`${profile.dataset.sex}:${key}`];
-      if (cut == null) cell(row, "td", "—");
-      else cell(row, "td", `${best.centiseconds <= cut ? "✓ " : ""}${formattedTime(cut)}`, best.centiseconds <= cut ? "met" : "unmet");
+      const className = standard.schoolClass ? "school-cut" : "";
+      if (cut == null) cell(row, "td", "—", className);
+      else cell(row, "td", `${best.centiseconds <= cut ? "✓ " : ""}${formattedTime(cut)}`, `${className} ${best.centiseconds <= cut ? "met" : "unmet"}`.trim());
     }
     body.append(row);
   }
   table.append(body);
   wrap.append(table);
   return wrap;
+}
+
+function renderTables() {
+  if (!currentSwimmer) return;
+  tables.replaceChildren();
+  schoolCutNote.textContent = schoolClass.value === "1A/2A"
+    ? "The 2026–27 school meet cuts are for short course yards. The workbook lists up to four KingCo 1A/2A individual entries per event per school rather than numeric cuts. District 2 wildcard times are limits, not automatic qualifying places. Relay and diving entries follow separate rules."
+    : "The 2026–27 school meet cuts are for short course yards. District 2 wildcard times are limits, not automatic qualifying places. Relay and diving entries follow separate team and points rules.";
+  teamRulesBody.replaceChildren();
+  const teamRules = currentStandards?.schoolExtras?.[schoolClass.value]?.[profile.dataset.sex] || {};
+  for (const event of ["200 Medley Relay", "Diving", "200 Free Relay", "400 Free Relay"]) {
+    const row = document.createElement("tr");
+    cell(row, "td", event);
+    for (const kind of ["state", "district", "wildcard", "kingco"]) {
+      const value = teamRules[event]?.[kind];
+      cell(row, "td", typeof value === "number" ? formattedTime(value) : value || "—");
+    }
+    teamRulesBody.append(row);
+  }
+  for (const course of ["Y", "S", "L"]) {
+    const entries = Object.entries(currentSwimmer.bests).filter(([key]) => key.startsWith(course + ":"));
+    entries.sort(([a], [b]) => {
+      const [, ad, as] = a.split(":");
+      const [, bd, bs] = b.split(":");
+      return Number(as) - Number(bs) || Number(ad) - Number(bd);
+    });
+    if (entries.length) tables.append(renderTable(course, entries, currentStandards));
+  }
 }
 
 async function showProfile(id) {
@@ -116,16 +159,9 @@ async function showProfile(id) {
     profile.dataset.sex = swimmer.sex;
     profileName.textContent = swimmer.name;
     profileTeam.textContent = swimmer.team || "Pacific Northwest swimmer";
-    tables.replaceChildren();
-    for (const course of ["Y", "S", "L"]) {
-      const entries = Object.entries(swimmer.bests).filter(([key]) => key.startsWith(course + ":"));
-      entries.sort(([a], [b]) => {
-        const [, ad, as] = a.split(":");
-        const [, bd, bs] = b.split(":");
-        return Number(as) - Number(bs) || Number(ad) - Number(bd);
-      });
-      if (entries.length) tables.append(renderTable(course, entries, cuts));
-    }
+    currentSwimmer = swimmer;
+    currentStandards = cuts;
+    renderTables();
     results.hidden = true;
     profile.hidden = false;
     status.textContent = "";
@@ -185,6 +221,8 @@ document.querySelector("#best-back").addEventListener("click", () => {
   showResults(currentResults);
   history.replaceState(null, "", location.pathname);
 });
+
+schoolClass.addEventListener("change", renderTables);
 
 const initial = new URLSearchParams(location.search).get("swimmer");
 if (/^[a-f0-9]{24}$/.test(initial || "")) showProfile(initial);
