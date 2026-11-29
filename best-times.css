@@ -23,9 +23,9 @@
 .best-profile-header h2 { margin:0 0 4px; }
 .best-profile-meta { margin:0 0 4px; color:var(--navy); font-weight:650; }
 .best-back { border:0; padding:7px 0; background:none; color:var(--blue); font-weight:700; }
-.best-standards-controls { margin-top:18px; padding:16px 18px; border:1px solid #d8e3e9; border-radius:9px; background:#f4f8fa; }
-.best-standards-controls label { display:inline-block; margin-right:10px; font-weight:750; }
-.best-standards-controls select { min-height:38px; padding:5px 30px 5px 10px; border:1px solid #b9cbd5; border-radius:6px; background:white; color:var(--navy); font:inherit; }
+.best-standards-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px; padding:16px 18px; border:1px solid #d8e3e9; border-radius:9px; background:#f4f8fa; }
+.best-standards-controls label { font-weight:750; }
+.best-standards-controls select { appearance:none; -webkit-appearance:none; min-height:38px; padding:5px 40px 5px 10px; border:1px solid #b9cbd5; border-radius:6px; background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23102b46' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 16px; color:var(--navy); font:inherit; }
 .best-table-wrap { margin-top:24px; overflow-x:auto; }
 #best-tables .best-table-wrap { overflow:visible; }
 .best-table-wrap h3 { margin-bottom:10px; }
