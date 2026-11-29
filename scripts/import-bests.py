@@ -49,17 +49,23 @@ def post(url, token, body):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--shards", required=True)
-    parser.add_argument("--standards", required=True)
-    parser.add_argument("--standards-only", action="store_true",
-                        help="Update the small standards document without reimporting swimmer data")
+    parser.add_argument("--standards")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--standards-only", action="store_true",
+                      help="Update the small standards document without reimporting swimmer data")
+    mode.add_argument("--details-only", action="store_true",
+                      help="Update swimmer profiles without reimporting the search index or standards")
     args = parser.parse_args()
+    if not args.details_only and not args.standards:
+        parser.error("--standards is required unless --details-only is used")
     root = pathlib.Path(args.shards)
     documents = []
     if not args.standards_only:
-        for folder in ("bestSearch", "bestDetails"):
+        for folder in (("bestDetails",) if args.details_only else ("bestSearch", "bestDetails")):
             for path in sorted((root / folder).glob("*.json")):
                 documents.append((folder, path.stem, path.read_text()))
-    documents.append(("bestStandards", "current", pathlib.Path(args.standards).read_text()))
+    if not args.details_only:
+        documents.append(("bestStandards", "current", pathlib.Path(args.standards).read_text()))
     token = access_token()
     base = f"projects/{PROJECT}/databases/(default)/documents"
     url = f"https://firestore.googleapis.com/v1/{base}:commit"

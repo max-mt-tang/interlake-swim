@@ -92,6 +92,10 @@ def process_file(path, swimmers, counters):
                 swim_date = date(line[80:88])
                 if not distance or not swim_date:
                     continue
+                age = line[63:65].strip()
+                if age.isdigit() and 5 <= int(age) <= 99 and swim_date >= swimmer.get("ageAtMeetDate", ""):
+                    swimmer["ageAtMeet"] = int(age)
+                    swimmer["ageAtMeetDate"] = swim_date
                 if team and swim_date > swimmer["teamDate"]:
                     swimmer["team"] = team
                     swimmer["teamDate"] = swim_date

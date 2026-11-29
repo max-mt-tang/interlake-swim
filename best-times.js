@@ -6,6 +6,7 @@ const status = document.querySelector("#best-status");
 const results = document.querySelector("#best-results");
 const profile = document.querySelector("#best-profile");
 const profileName = document.querySelector("#best-name");
+const profileMeta = document.querySelector("#best-meta");
 const profileTeam = document.querySelector("#best-team");
 const tables = document.querySelector("#best-tables");
 const schoolClass = document.querySelector("#school-class");
@@ -70,11 +71,24 @@ async function standards() {
   return standardsPromise;
 }
 
-function visibleStandards(data) {
+function visibleStandards(data, course) {
   const catalog = data?.catalog || [];
-  const school = catalog.filter((item) => item.schoolClass === schoolClass.value);
+  const school = course === "Y" ? catalog.filter((item) => item.schoolClass === schoolClass.value) : [];
   school.sort((a, b) => schoolCutOrder.indexOf(a.id.split("-").at(-1)) - schoolCutOrder.indexOf(b.id.split("-").at(-1)));
   return [...school, ...catalog.filter((item) => !item.schoolClass)];
+}
+
+function ageBand(age) {
+  if (!Number.isInteger(age)) return null;
+  if (age <= 10) return "10u";
+  if (age <= 12) return "11-12";
+  if (age <= 14) return "13-14";
+  return null;
+}
+
+function standardCut(data, standard, key) {
+  const prefix = standard.ageGrouped ? `${ageBand(currentSwimmer?.ageAtMeet) || "unknown"}:` : "";
+  return data?.cuts?.[standard.id]?.[`${prefix}${profile.dataset.sex}:${key}`];
 }
 
 function renderTable(course, entries, data) {
@@ -88,7 +102,7 @@ function renderTable(course, entries, data) {
   const head = document.createElement("thead");
   const header = document.createElement("tr");
   for (const label of ["Event", "Best time", "Date"]) cell(header, "th", label);
-  for (const item of visibleStandards(data)) {
+  for (const item of visibleStandards(data, course)) {
     const th = document.createElement("th");
     if (item.schoolClass) th.className = "school-cut";
     th.title = item.name;
@@ -97,7 +111,8 @@ function renderTable(course, entries, data) {
       link.href = item.source;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = item.shortName + " ↗";
+      const band = item.ageGrouped ? ageBand(currentSwimmer?.ageAtMeet) : null;
+      link.textContent = item.shortName + (band ? ` ${band === "10u" ? "10&U" : band}` : "") + " ↗";
       th.append(link);
     } else {
       th.textContent = item.shortName;
@@ -113,8 +128,8 @@ function renderTable(course, entries, data) {
     cell(row, "td", `${distance} ${strokeNames[stroke]}`);
     cell(row, "td", formattedTime(best.centiseconds));
     cell(row, "td", best.date);
-    for (const standard of visibleStandards(data)) {
-      const cut = data.cuts?.[standard.id]?.[`${profile.dataset.sex}:${key}`];
+    for (const standard of visibleStandards(data, course)) {
+      const cut = standardCut(data, standard, key);
       const className = standard.schoolClass ? "school-cut" : "";
       if (cut == null) cell(row, "td", "—", className);
       else cell(row, "td", `${best.centiseconds <= cut ? "✓ " : ""}${formattedTime(cut)}`, `${className} ${best.centiseconds <= cut ? "met" : "unmet"}`.trim());
@@ -143,7 +158,7 @@ function renderTables() {
     }
     teamRulesBody.append(row);
   }
-  for (const course of ["Y", "S", "L"]) {
+  for (const course of ["Y", "L"]) {
     const entries = Object.entries(currentSwimmer.bests).filter(([key]) => key.startsWith(course + ":"));
     entries.sort(([a], [b]) => {
       const [, ad, as] = a.split(":");
@@ -162,6 +177,14 @@ async function showProfile(id) {
     if (!swimmer) throw new Error("This swimmer's results could not be found.");
     profile.dataset.sex = swimmer.sex;
     profileName.textContent = swimmer.name;
+    const metadata = [];
+    if (swimmer.sex === "M" || swimmer.sex === "F") metadata.push(swimmer.sex === "M" ? "Male" : "Female");
+    if (Number.isInteger(swimmer.ageAtMeet) && /^\d{4}-\d{2}-\d{2}$/.test(swimmer.ageAtMeetDate || "")) {
+      const date = new Date(`${swimmer.ageAtMeetDate}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+      metadata.push(`Age ${swimmer.ageAtMeet} at last recorded meet (${date})`);
+    }
+    profileMeta.textContent = metadata.join(" · ");
+    profileMeta.hidden = !metadata.length;
     profileTeam.textContent = swimmer.team || "Pacific Northwest swimmer";
     currentSwimmer = swimmer;
     currentStandards = cuts;

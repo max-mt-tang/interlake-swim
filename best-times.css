@@ -21,6 +21,7 @@
 .best-profile { margin-top:24px; padding:28px; border:1px solid var(--line); border-radius:14px; background:white; }
 .best-profile-header { display:flex; justify-content:space-between; gap:20px; align-items:start; }
 .best-profile-header h2 { margin:0 0 4px; }
+.best-profile-meta { margin:0 0 4px; color:var(--navy); font-weight:650; }
 .best-back { border:0; padding:7px 0; background:none; color:var(--blue); font-weight:700; }
 .best-standards-controls { margin-top:18px; padding:16px 18px; border:1px solid #d8e3e9; border-radius:9px; background:#f4f8fa; }
 .best-standards-controls label { display:inline-block; margin-right:10px; font-weight:750; }
