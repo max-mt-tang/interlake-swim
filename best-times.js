@@ -59,6 +59,11 @@ function formattedTime(value) {
   return minutes ? `${minutes}:${String(seconds).padStart(2, "0")}.${String(hundredths).padStart(2, "0")}` : `${seconds}.${String(hundredths).padStart(2, "0")}`;
 }
 
+function formattedDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return value || "";
+  return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
 function cell(row, tag, content, className = "") {
   const element = document.createElement(tag);
   element.textContent = content;
@@ -83,6 +88,19 @@ function cutCell(row, best, cut, schoolCut) {
   gap.textContent = `${difference < 0 ? "−" : difference > 0 ? "+" : ""}${formattedTime(Math.abs(difference))}`;
   td.setAttribute("aria-label", `${formattedTime(cut)} cut; ${difference === 0 ? "exactly met" : `${formattedTime(Math.abs(difference))} ${met ? "faster" : "slower"} than the cut`}`);
   td.append(time, gap);
+  row.append(td);
+}
+
+function bestTimeCell(row, best) {
+  const td = document.createElement("td");
+  const time = document.createElement("strong");
+  time.className = "best-time-value";
+  time.textContent = formattedTime(best.centiseconds);
+  const date = document.createElement("time");
+  date.className = "best-swim-date";
+  date.dateTime = best.date;
+  date.textContent = formattedDate(best.date);
+  td.append(time, date);
   row.append(td);
 }
 
@@ -121,7 +139,7 @@ function renderTable(course, entries, data) {
   table.className = `best-table best-table-${course === "Y" ? "yards" : "meters"}`;
   const head = document.createElement("thead");
   const header = document.createElement("tr");
-  for (const label of ["Event", "Best time", "Date"]) cell(header, "th", label);
+  for (const label of ["Event", "Best time"]) cell(header, "th", label);
   for (const item of visibleStandards(data, course)) {
     const th = document.createElement("th");
     if (item.schoolClass) th.className = "school-cut";
@@ -146,8 +164,7 @@ function renderTable(course, entries, data) {
     const [, distance, stroke] = key.split(":");
     const row = document.createElement("tr");
     cell(row, "td", `${distance} ${strokeNames[stroke]}`);
-    cell(row, "td", formattedTime(best.centiseconds));
-    cell(row, "td", best.date);
+    bestTimeCell(row, best);
     for (const standard of visibleStandards(data, course)) {
       const cut = standardCut(data, standard, key);
       cutCell(row, best.centiseconds, cut, Boolean(standard.schoolClass));
@@ -198,8 +215,7 @@ async function showProfile(id) {
     const metadata = [];
     if (swimmer.sex === "M" || swimmer.sex === "F") metadata.push(swimmer.sex === "M" ? "Male" : "Female");
     if (Number.isInteger(swimmer.ageAtMeet) && /^\d{4}-\d{2}-\d{2}$/.test(swimmer.ageAtMeetDate || "")) {
-      const date = new Date(`${swimmer.ageAtMeetDate}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-      metadata.push(`Age ${swimmer.ageAtMeet} at last recorded meet (${date})`);
+      metadata.push(`Age ${swimmer.ageAtMeet} at last recorded meet (${formattedDate(swimmer.ageAtMeetDate)})`);
     }
     profileMeta.textContent = metadata.join(" · ");
     profileMeta.hidden = !metadata.length;
