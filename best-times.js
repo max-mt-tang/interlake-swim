@@ -343,28 +343,90 @@ function showResults(matches, truncated = false) {
   status.textContent = matches.length ? `${matches.length} swimmer${matches.length === 1 ? "" : "s"} shown.${truncated ? " Add more letters to narrow the search." : ""}` : "No swimmers found in the published results. Try another spelling.";
 }
 
+function reorderComparison(id, targetId, after) {
+  if (id === targetId) return;
+  const entries = [...selectedComparison.entries()];
+  const oldOrder = entries.map(([entryId]) => entryId);
+  const from = entries.findIndex(([entryId]) => entryId === id);
+  if (from < 0) return;
+  const [moved] = entries.splice(from, 1);
+  const target = entries.findIndex(([entryId]) => entryId === targetId);
+  if (target < 0) return;
+  entries.splice(target + Number(after), 0, moved);
+  if (entries.every(([entryId], index) => entryId === oldOrder[index])) return;
+  selectedComparison = new Map(entries);
+  renderComparison();
+  compareStatus.textContent = `${moved[1].name} moved to position ${entries.findIndex(([entryId]) => entryId === id) + 1}.`;
+  [...compareSelected.children].find((chip) => chip.dataset.swimmerId === id)?.focus();
+}
+
 function renderComparison() {
   const swimmers = [...selectedComparison.entries()];
   compareSelected.replaceChildren();
+  compareSelected.setAttribute("role", "list");
   for (const [index, [id, swimmer]] of swimmers.entries()) {
     const label = `${index + 1} ${swimmer.name}${swimmer.sex === "M" || swimmer.sex === "F" ? ` · ${swimmer.sex}` : ""}${Number.isInteger(swimmer.ageAtMeet) ? ` · age ${swimmer.ageAtMeet}` : ""}`;
-    if (id === currentSwimmerId) {
-      const name = document.createElement("span");
-      name.className = "best-compare-person best-compare-base";
-      name.textContent = label;
-      compareSelected.append(name);
-    } else {
+    const chip = document.createElement("div");
+    chip.className = `best-compare-person${id === currentSwimmerId ? " best-compare-base" : ""}`;
+    chip.dataset.swimmerId = id;
+    chip.setAttribute("role", "listitem");
+    chip.tabIndex = 0;
+    chip.setAttribute("aria-label", `${swimmer.name}, position ${index + 1} of ${swimmers.length}. Drag to reorder or use Alt plus left or right arrow.`);
+    const name = document.createElement("span");
+    name.textContent = label;
+    chip.append(name);
+    if (id !== currentSwimmerId) {
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "best-compare-person";
-      remove.textContent = `${label} ×`;
+      remove.className = "best-compare-remove";
+      remove.textContent = "×";
       remove.setAttribute("aria-label", `Remove ${swimmer.name} from comparison`);
       remove.addEventListener("click", () => {
         selectedComparison.delete(id);
         renderComparison();
       });
-      compareSelected.append(remove);
+      chip.append(remove);
     }
+    let start = null;
+    let dragging = false;
+    let hover = null;
+    function clearDrag() {
+      chip.classList.remove("is-dragging");
+      hover?.classList.remove("drop-before", "drop-after");
+      hover = null;
+      start = null;
+      dragging = false;
+    }
+    chip.addEventListener("pointerdown", (event) => {
+      if ((event.pointerType === "mouse" && event.button !== 0) || event.target.closest(".best-compare-remove")) return;
+      start = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      chip.setPointerCapture(event.pointerId);
+    });
+    chip.addEventListener("pointermove", (event) => {
+      if (!start || event.pointerId !== start.pointerId) return;
+      if (!dragging && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) return;
+      dragging = true;
+      chip.classList.add("is-dragging");
+      hover?.classList.remove("drop-before", "drop-after");
+      hover = document.elementFromPoint(event.clientX, event.clientY)?.closest(".best-compare-person");
+      if (hover === chip) hover = null;
+      if (hover) hover.classList.add(event.clientX < hover.getBoundingClientRect().left + hover.getBoundingClientRect().width / 2 ? "drop-before" : "drop-after");
+    });
+    chip.addEventListener("pointerup", (event) => {
+      if (!start || event.pointerId !== start.pointerId) return;
+      const target = dragging ? document.elementFromPoint(event.clientX, event.clientY)?.closest(".best-compare-person") : null;
+      const after = target && event.clientX >= target.getBoundingClientRect().left + target.getBoundingClientRect().width / 2;
+      clearDrag();
+      if (target && target !== chip) reorderComparison(id, target.dataset.swimmerId, after);
+    });
+    chip.addEventListener("pointercancel", clearDrag);
+    chip.addEventListener("keydown", (event) => {
+      if (!event.altKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const next = index + (event.key === "ArrowRight" ? 1 : -1);
+      if (next >= 0 && next < swimmers.length) reorderComparison(id, swimmers[next][0], next > index);
+    });
+    compareSelected.append(chip);
   }
   const full = swimmers.length >= 4;
   compareInput.disabled = full;
