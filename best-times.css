@@ -156,3 +156,12 @@ body.best-table-expanded { overflow: hidden; }
 @media (max-width: 700px) {
   .best-expanded-dialog { --best-event-width: 52px; --best-time-width: 60px; }
 }
+
+/* Keep the profile action in the tile corner on portrait phones. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .best-page > .best-profile .best-profile-header { position: relative; }
+  .best-page > .best-profile .best-profile-header > div:first-child { width: 100%; min-width: 0; }
+  .best-page > .best-profile .best-profile-actions { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
+  .best-page > .best-profile .best-profile-header .eyebrow,
+  .best-page > .best-profile .best-profile-header h2 { padding-inline-end: 104px; overflow-wrap: anywhere; }
+}
