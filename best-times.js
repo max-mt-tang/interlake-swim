@@ -10,7 +10,6 @@ const profileMeta = document.querySelector("#best-meta");
 const profileTeam = document.querySelector("#best-team");
 const tables = document.querySelector("#best-tables");
 const schoolClass = document.querySelector("#school-class");
-const schoolCutNote = document.querySelector("#school-cut-note");
 const teamRulesBody = document.querySelector("#best-team-rules-body");
 const strokeNames = { 1: "FR", 2: "BK", 3: "BR", 4: "FL", 5: "IM" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
@@ -179,9 +178,6 @@ function renderTable(course, entries, data) {
 function renderTables() {
   if (!currentSwimmer) return;
   tables.replaceChildren();
-  schoolCutNote.textContent = schoolClass.value === "1A/2A"
-    ? "The 2026–27 school meet cuts are for short course yards. The workbook lists up to four KingCo 1A/2A individual entries per event per school rather than numeric cuts. District 2 wildcard times are limits, not automatic qualifying places. Relay and diving entries follow separate rules."
-    : "The 2026–27 school meet cuts are for short course yards. District 2 wildcard times are limits, not automatic qualifying places. Relay and diving entries follow separate team and points rules.";
   teamRulesBody.replaceChildren();
   const teamRules = currentStandards?.schoolExtras?.[schoolClass.value]?.[profile.dataset.sex] || {};
   for (const event of ["200 Medley Relay", "Diving", "200 Free Relay", "400 Free Relay"]) {
