@@ -1,7 +1,7 @@
 .best-nav { display:flex; align-items:center; gap:22px; font-size:14px; font-weight:700; }
 .best-nav a { text-decoration:none; }
 .best-nav span { color:var(--navy); }
-.best-page.page-shell { width:min(calc(100% - 32px), 1850px); padding:64px 0 100px; }
+.best-page.page-shell { --best-sticky-top:76px; width:min(calc(100% - 32px), 1850px); padding:64px 0 100px; }
 .best-intro { max-width:780px; }
 .best-intro .eyebrow { color:var(--blue); }
 .best-intro h1 { margin:0 0 12px; font-size:clamp(44px,6vw,76px); letter-spacing:-2px; }
@@ -28,10 +28,17 @@
 .best-standards-controls select { min-height:38px; padding:5px 30px 5px 10px; border:1px solid #b9cbd5; border-radius:6px; background:white; color:var(--navy); font:inherit; }
 .best-standards-controls p { margin:10px 0 0; color:var(--muted); font-size:13px; }
 .best-table-wrap { margin-top:24px; overflow-x:auto; }
+#best-tables .best-table-wrap { overflow:visible; }
 .best-table-wrap h3 { margin-bottom:10px; }
-.best-table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left; }
-.best-table th,.best-table td { padding:10px 7px; border-bottom:1px solid var(--line); font-size:13px; white-space:nowrap; }
+.best-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; text-align:left; }
+.best-table th,.best-table td { padding:10px 7px; border-right:1px solid #cbd9e0; border-bottom:1px solid var(--line); font-size:13px; white-space:nowrap; }
+.best-table th:first-child,.best-table td:first-child { border-left:1px solid #cbd9e0; }
 .best-table th { background:#eaf2f6; color:var(--navy); font-size:12px; line-height:1.3; white-space:normal; overflow-wrap:anywhere; }
+#best-tables .best-table thead th { position:sticky; top:var(--best-sticky-top); z-index:4; border-top:1px solid #cbd9e0; }
+#best-tables .best-table th:first-child,#best-tables .best-table td:first-child { position:sticky; left:0; z-index:2; }
+#best-tables .best-table th:nth-child(2),#best-tables .best-table td:nth-child(2) { position:sticky; left:115px; z-index:2; border-right:2px solid #9db6c4; }
+#best-tables .best-table thead th:first-child,#best-tables .best-table thead th:nth-child(2) { z-index:5; }
+#best-tables .best-table tbody td:first-child,#best-tables .best-table tbody td:nth-child(2) { background:#fff; }
 .best-table th:first-child,.best-table td:first-child { width:115px; }
 .best-table th:nth-child(2),.best-table td:nth-child(2) { width:112px; }
 .best-table .best-time-value,.best-table .best-swim-date { display:block; }
@@ -54,5 +61,5 @@
 .best-team-rules p { color:var(--muted); font-size:13px; }
 .best-note,.best-source { max-width:900px; margin-top:28px; color:var(--muted); font-size:13px; }
 .best-source { margin-top:45px; }
-@media(max-width:1200px) { .best-table-yards { min-width:1250px; } .best-table-meters { min-width:900px; } }
+@media(max-width:1200px) { .best-page.page-shell { --best-sticky-top:0px; } #best-tables .best-table-wrap { max-height:min(75vh, 760px); overflow:auto; } .best-table-yards { min-width:1250px; } .best-table-meters { min-width:900px; } }
 @media(max-width:700px) { .header-inner { min-height:76px; } .brand img { width:140px; height:auto; } .brand-sport { display:none; } .best-nav { gap:10px; font-size:12px; } .best-page.page-shell { width:calc(100% - 20px); padding-top:36px; } .best-profile { padding:18px; } .best-profile-header { flex-direction:column; } }
