@@ -554,7 +554,6 @@ function toggleComparison(open) {
   bestCompareButton.setAttribute("aria-expanded", String(open));
   if (open) {
     renderComparison();
-    compareInput.focus();
   } else renderTables();
 }
 
