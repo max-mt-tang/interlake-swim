@@ -289,3 +289,64 @@ schoolClass.addEventListener("change", renderTables);
 
 const initial = new URLSearchParams(location.search).get("swimmer");
 if (/^[a-f0-9]{24}$/.test(initial || "")) showProfile(initial);
+
+// A modal also fills the window on browsers without native fullscreen support.
+const bestViewDialog = document.createElement("dialog");
+bestViewDialog.id = "best-expanded-dialog";
+bestViewDialog.className = "best-expanded-dialog";
+bestViewDialog.setAttribute("aria-labelledby", "best-name");
+const bestViewMarker = document.createComment("Swimmer profile position");
+profile.before(bestViewMarker);
+document.body.append(bestViewDialog);
+const bestExpandButton = document.createElement("button");
+bestExpandButton.type = "button";
+bestExpandButton.className = "button button-outline best-expand";
+bestExpandButton.textContent = "Expand table";
+bestExpandButton.setAttribute("aria-haspopup", "dialog");
+bestExpandButton.setAttribute("aria-controls", bestViewDialog.id);
+const bestProfileActions = document.createElement("div");
+bestProfileActions.className = "best-profile-actions";
+const bestBackButton = document.querySelector("#best-back");
+bestBackButton.before(bestProfileActions);
+bestProfileActions.append(bestExpandButton, bestBackButton);
+let bestOwnsFullscreen = false;
+
+bestExpandButton.addEventListener("click", () => {
+  if (bestViewDialog.open) {
+    bestViewDialog.close();
+    return;
+  }
+  bestViewDialog.append(profile);
+  document.body.classList.add("best-table-expanded");
+  bestExpandButton.textContent = "Close table view";
+  bestViewDialog.showModal();
+  bestExpandButton.focus();
+  // Keep the modal usable when Safari or browser policy rejects fullscreen.
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => {
+      bestOwnsFullscreen = true;
+      if (!bestViewDialog.open) document.exitFullscreen().catch(() => {});
+    }).catch(() => {});
+  }
+});
+
+bestViewDialog.addEventListener("close", () => {
+  bestViewMarker.after(profile);
+  document.body.classList.remove("best-table-expanded");
+  bestExpandButton.textContent = "Expand table";
+  if (bestOwnsFullscreen && document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+  bestOwnsFullscreen = false;
+  (profile.hidden ? input : bestExpandButton).focus({ preventScroll: true });
+});
+
+document.addEventListener("fullscreenchange", () => {
+  if (bestOwnsFullscreen && !document.fullscreenElement) {
+    bestOwnsFullscreen = false;
+    if (bestViewDialog.open) bestViewDialog.close();
+  }
+});
+bestBackButton.addEventListener("click", () => {
+  if (bestViewDialog.open) bestViewDialog.close();
+}, { capture: true });
