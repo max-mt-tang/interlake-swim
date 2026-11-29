@@ -66,6 +66,26 @@ function cell(row, tag, content, className = "") {
   row.append(element);
 }
 
+function cutCell(row, best, cut, schoolCut) {
+  if (cut == null) {
+    cell(row, "td", "—", schoolCut ? "school-cut" : "");
+    return;
+  }
+  const difference = best - cut;
+  const met = difference <= 0;
+  const td = document.createElement("td");
+  td.className = `${schoolCut ? "school-cut " : ""}${met ? "cut-met" : "cut-unmet"}`;
+  const time = document.createElement("span");
+  time.className = "cut-time";
+  time.textContent = formattedTime(cut);
+  const gap = document.createElement("span");
+  gap.className = "cut-gap";
+  gap.textContent = `${difference < 0 ? "−" : difference > 0 ? "+" : ""}${formattedTime(Math.abs(difference))}`;
+  td.setAttribute("aria-label", `${formattedTime(cut)} cut; ${difference === 0 ? "exactly met" : `${formattedTime(Math.abs(difference))} ${met ? "faster" : "slower"} than the cut`}`);
+  td.append(time, gap);
+  row.append(td);
+}
+
 async function standards() {
   if (!standardsPromise) standardsPromise = shard("bestStandards", "current").catch(() => null);
   return standardsPromise;
@@ -130,9 +150,7 @@ function renderTable(course, entries, data) {
     cell(row, "td", best.date);
     for (const standard of visibleStandards(data, course)) {
       const cut = standardCut(data, standard, key);
-      const className = standard.schoolClass ? "school-cut" : "";
-      if (cut == null) cell(row, "td", "—", className);
-      else cell(row, "td", `${best.centiseconds <= cut ? "✓ " : ""}${formattedTime(cut)}`, `${className} ${best.centiseconds <= cut ? "met" : "unmet"}`.trim());
+      cutCell(row, best.centiseconds, cut, Boolean(standard.schoolClass));
     }
     body.append(row);
   }

@@ -38,8 +38,12 @@
 .best-table th.school-cut { background:#fff0ca; }
 .best-table td.school-cut { background:#fffaf0; }
 .best-table td:first-child { font-weight:700; }
-.best-table .met { color:#087657; font-weight:750; }
-.best-table .unmet { color:var(--muted); }
+.best-table td.cut-met { box-shadow:inset 0 -4px #168054; }
+.best-table .cut-time,.best-table .cut-gap { display:block; }
+.best-table .cut-time { color:var(--text); font-weight:700; }
+.best-table .cut-gap { margin-top:3px; font-size:12px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.best-table .cut-met .cut-gap { color:#087657; }
+.best-table .cut-unmet .cut-gap { color:#bd3b2f; }
 .best-team-rules { margin-top:26px; }
 .best-team-rules summary { width:max-content; max-width:100%; color:var(--blue); font-weight:750; cursor:pointer; }
 .best-team-rules .best-table { min-width:750px; table-layout:auto; }
