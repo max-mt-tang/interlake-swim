@@ -60,3 +60,67 @@
 .best-source { max-width:900px; margin-top:45px; color:var(--muted); font-size:13px; }
 @media(max-width:1200px) { .best-page.page-shell { --best-sticky-top:0px; } #best-tables .best-table-wrap { max-height:min(75vh, 760px); overflow:auto; } .best-table-yards { min-width:calc(884px + var(--best-event-width) + var(--best-time-width)); } .best-table-meters { min-width:calc(564px + var(--best-event-width) + var(--best-time-width)); } }
 @media(max-width:700px) { .header-inner { min-height:76px; } .brand img { width:140px; height:auto; } .brand-sport { display:none; } .best-nav { gap:10px; font-size:12px; } .best-page.page-shell { --best-event-width:66px; --best-time-width:76px; width:calc(100% - 16px); padding-top:36px; } .best-profile { padding:12px; } .best-profile-header { flex-direction:column; } .best-table td:first-child { font-size:11px; } .best-table .best-time-value { font-size:12px; } }
+
+/* Keep search and results visible without a large title banner. */
+.best-page.page-shell { padding-top: 16px; }
+.best-intro h1 { margin-bottom: 0; font-size: 32px; letter-spacing: -1px; }
+.best-intro .eyebrow { margin-bottom: 4px; }
+.best-search { margin-top: 12px; }
+.best-search label { margin-bottom: 4px; font-size: 14px; }
+.best-search input { min-height: 44px; padding: 8px 12px; font-size: 16px; }
+.best-search .button { min-height: 44px; padding: 8px 14px; }
+.best-status { margin: 10px 0; }
+.best-page > .best-profile { margin-top: 12px; padding: 16px; }
+.best-profile-header .eyebrow { margin-bottom: 4px; }
+.best-profile-header h2 { font-size: 26px; }
+.best-profile-header #best-team { margin-bottom: 0; }
+.best-back { min-height: 44px; }
+.best-standards-controls { margin-top: 10px; padding: 6px 10px; }
+.best-standards-controls select { min-height: 44px; }
+.best-table-wrap { margin-top: 12px; }
+.best-table-wrap h3 { margin: 0 0 8px; }
+@media (min-width: 701px) {
+  .best-page.page-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 24px; }
+  .best-search { margin-top: 0; max-width: 800px; }
+  .best-page > :not(.best-intro):not(.best-search) { grid-column: 1 / -1; min-width: 0; }
+}
+@media (max-width: 700px) {
+  .best-page > .best-profile { padding: 12px; }
+}
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1400px) {
+  .header-inner { min-height: 48px; gap: 12px; }
+  .brand img { width: 118px; height: 36px; }
+  .brand-sport::after { display: none; }
+  .best-nav { gap: 12px; font-size: 14px; }
+  .best-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .best-nav [aria-current] { display: none; }
+  .best-page.page-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; padding-top: 8px; }
+  .best-intro h1 { font-size: 26px; }
+  .best-intro .eyebrow { display: none; }
+  .best-search { margin-top: 0; }
+  .best-search .button { min-width: 88px; }
+  .best-page > :not(.best-intro):not(.best-search) { grid-column: 1 / -1; min-width: 0; }
+  .best-page > .best-profile { margin-top: 8px; padding: 12px; }
+  .best-profile-header { flex-direction: row; gap: 12px; }
+  .best-profile-header .eyebrow { display: none; }
+  .best-profile-header h2 { font-size: 24px; }
+  .best-profile-meta, .best-profile-header #best-team { font-size: 14px; line-height: 1.4; }
+  .best-standards-controls { margin-top: 8px; padding: 4px 10px; }
+  .best-standards-controls label { font-size: 14px; }
+  #best-tables .best-table-wrap { max-height: 65dvh; overflow: auto; }
+  #best-tables .best-table thead th { top: 0; }
+}
+
+/* Fit more events and qualifying columns without shrinking the times. */
+.best-page.page-shell { --best-event-width: 72px; --best-time-width: 84px; }
+#best-tables .best-table th, #best-tables .best-table td { padding: 3px 4px; line-height: 1.2; }
+#best-tables .best-table th { padding-block: 6px; }
+.best-table .best-swim-date { margin-top: 2px; font-size: 11px; }
+.best-table .cut-gap { margin-top: 1px; }
+@media (max-width: 1200px) {
+  .best-table-yards { min-width: calc(748px + var(--best-event-width) + var(--best-time-width)); }
+  .best-table-meters { min-width: calc(476px + var(--best-event-width) + var(--best-time-width)); }
+}
+@media (max-width: 700px) {
+  .best-page.page-shell { --best-event-width: 60px; --best-time-width: 72px; }
+}
