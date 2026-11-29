@@ -63,6 +63,12 @@ function formattedDate(value) {
   return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
+function compactDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return value || "";
+  const [year, month, day] = value.split("-");
+  return `${Number(month)}/${Number(day)}/${year.slice(2)}`;
+}
+
 function cell(row, tag, content, className = "") {
   const element = document.createElement(tag);
   element.textContent = content;
@@ -98,7 +104,7 @@ function bestTimeCell(row, best) {
   const date = document.createElement("time");
   date.className = "best-swim-date";
   date.dateTime = best.date;
-  date.textContent = formattedDate(best.date);
+  date.textContent = compactDate(best.date);
   td.append(time, date);
   row.append(td);
 }
