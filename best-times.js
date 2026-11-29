@@ -20,6 +20,32 @@ const compareSelected = document.querySelector("#compare-selected");
 const strokeNames = { 1: "FR", 2: "BK", 3: "BR", 4: "FL", 5: "IM" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
 const schoolCutOrder = ["kingco", "wildcard", "district", "state"];
+
+function addSearchIcon(button) {
+  const label = button.textContent;
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("fill", "none");
+  icon.setAttribute("stroke", "currentColor");
+  icon.setAttribute("stroke-width", "2");
+  icon.setAttribute("stroke-linecap", "round");
+  icon.classList.add("icon");
+  const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  circle.setAttribute("cx", "10.5");
+  circle.setAttribute("cy", "10.5");
+  circle.setAttribute("r", "6.5");
+  const handle = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  handle.setAttribute("d", "m15.5 15.5 5 5");
+  icon.append(circle, handle);
+  const text = document.createElement("span");
+  text.textContent = label;
+  button.replaceChildren(icon, text);
+}
+
+addSearchIcon(form.querySelector("button"));
+addSearchIcon(compareForm.querySelector("button"));
+
 let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
@@ -356,7 +382,7 @@ function reorderComparison(id, targetId, after) {
   if (entries.every(([entryId], index) => entryId === oldOrder[index])) return;
   selectedComparison = new Map(entries);
   renderComparison();
-  compareStatus.textContent = `${moved[1].name} moved to position ${entries.findIndex(([entryId]) => entryId === id) + 1}.`;
+  compareStatus.textContent = "";
   [...compareSelected.children].find((chip) => chip.dataset.swimmerId === id)?.focus();
 }
 
@@ -379,7 +405,17 @@ function renderComparison() {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "best-compare-remove";
-      remove.textContent = "×";
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      icon.setAttribute("fill", "none");
+      icon.setAttribute("stroke", "currentColor");
+      icon.setAttribute("stroke-width", "2.5");
+      icon.setAttribute("stroke-linecap", "round");
+      const cross = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      cross.setAttribute("d", "M5 5l14 14M19 5 5 19");
+      icon.append(cross);
+      remove.append(icon);
       remove.setAttribute("aria-label", `Remove ${swimmer.name} from comparison`);
       remove.addEventListener("click", () => {
         selectedComparison.delete(id);
@@ -435,10 +471,27 @@ function renderComparison() {
   renderTables();
 }
 
+function setCompareButton(open) {
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("fill", "none");
+  icon.setAttribute("stroke", "currentColor");
+  icon.setAttribute("stroke-width", "1.8");
+  icon.setAttribute("stroke-linecap", "round");
+  icon.classList.add("icon");
+  const lines = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  lines.setAttribute("d", "M3 4h7v16H3zM14 4h7v16h-7zM5 9h3m-3 5h3m8-5h3m-3 5h3");
+  icon.append(lines);
+  const label = document.createElement("span");
+  label.textContent = open ? "Done comparing" : "Compare swimmers";
+  bestCompareButton.replaceChildren(icon, label);
+}
+
 function toggleComparison(open) {
   comparison.hidden = !open;
   profile.classList.toggle("best-comparing", open);
-  bestCompareButton.textContent = open ? "Done comparing" : "Compare swimmers";
+  setCompareButton(open);
   bestCompareButton.setAttribute("aria-expanded", String(open));
   if (open) {
     renderComparison();
@@ -547,7 +600,7 @@ profile.querySelector(".best-profile-header").append(bestProfileActions);
 bestCompareButton = document.createElement("button");
 bestCompareButton.type = "button";
 bestCompareButton.className = "button button-outline best-compare-toggle";
-bestCompareButton.textContent = "Compare swimmers";
+setCompareButton(false);
 bestCompareButton.setAttribute("aria-controls", comparison.id);
 bestCompareButton.setAttribute("aria-expanded", "false");
 bestCompareButton.addEventListener("click", () => toggleComparison(comparison.hidden));

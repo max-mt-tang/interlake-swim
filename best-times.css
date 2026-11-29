@@ -10,6 +10,7 @@
 .best-search>div { display:flex; gap:12px; }
 .best-search input { min-width:0; flex:1; padding:13px 16px; border:1px solid #b9cbd5; border-radius:8px; background:white; font-size:17px; }
 .best-search .button { min-width:115px; font-size:15px; }
+.best-search .button .icon,.best-compare-search .button .icon { width:17px; height:17px; flex:none; }
 .best-status { margin:20px 0; color:var(--muted); }
 .best-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; margin-top:20px; }
 .best-person { width:100%; padding:18px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--text); text-align:left; }
@@ -129,6 +130,7 @@
 
 .best-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .best-profile-actions .button { min-height: 44px; padding: 6px 10px; gap: 6px; font-size: 14px; }
+.best-compare-toggle .icon { width:16px; height:16px; flex:none; }
 .best-profile-actions .best-expand[hidden] { display:none; }
 .best-profile.best-comparing { --best-time-width: 88px; }
 .best-comparison { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
@@ -147,7 +149,8 @@
 .best-compare-person.is-dragging { opacity:.5; cursor:grabbing; }
 .best-compare-person.drop-before { box-shadow:-4px 0 0 var(--blue); }
 .best-compare-person.drop-after { box-shadow:4px 0 0 var(--blue); }
-.best-compare-remove { width:24px; height:24px; margin:-3px -5px -3px 0; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; font:inherit; font-size:18px; cursor:pointer; touch-action:auto; }
+.best-compare-remove { display:grid; place-items:center; flex:none; width:24px; height:24px; margin:-3px -5px -3px 0; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; touch-action:auto; }
+.best-compare-remove svg { display:block; width:14px; height:14px; }
 .best-compare-remove:hover,.best-compare-remove:focus-visible { background:#dce9f1; }
 .best-compare-base { border-color:var(--navy); background:var(--navy); color:white; }
 .best-table td.best-stacked-cell { padding:0 !important; vertical-align:top; }
