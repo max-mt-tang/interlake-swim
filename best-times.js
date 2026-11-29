@@ -20,6 +20,7 @@ const compareSelected = document.querySelector("#compare-selected");
 const strokeNames = { 1: "FR", 2: "BK", 3: "BR", 4: "FL", 5: "IM" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
 const schoolCutOrder = ["kingco", "wildcard", "district", "state"];
+const swimmerPalette = ["#102b46", "#006d68", "#985012", "#65459a", "#1e5d9c", "#9a3f66", "#476225"];
 
 function addSearchIcon(button) {
   const label = button.textContent;
@@ -53,7 +54,27 @@ let currentSwimmer = null;
 let currentSwimmerId = null;
 let currentStandards = null;
 let selectedComparison = new Map();
+let comparisonColors = new Map();
 let bestCompareButton;
+
+function swimmerColor(swimmer) {
+  const id = [...selectedComparison].find(([, selected]) => selected === swimmer)?.[0];
+  return swimmerPalette[comparisonColors.get(id) ?? 0];
+}
+
+function cycleSwimmerColor(id) {
+  const current = comparisonColors.get(id) ?? 0;
+  const used = new Set([...comparisonColors].filter(([other]) => other !== id).map(([, index]) => index));
+  for (let step = 1; step < swimmerPalette.length; step++) {
+    const next = (current + step) % swimmerPalette.length;
+    if (used.has(next)) continue;
+    comparisonColors.set(id, next);
+    renderComparison();
+    const chip = [...compareSelected.children].find((item) => item.dataset.swimmerId === id);
+    chip?.querySelector(".best-compare-color")?.focus();
+    return;
+  }
+}
 
 function normalize(value) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -155,10 +176,11 @@ function bestTimeCell(row, best) {
 
 function stackedBestCell(row, key, swimmers) {
   const td = document.createElement("td");
-  td.className = "best-stacked-cell";
+  td.className = "best-stacked-cell best-stacked-best";
   swimmers.forEach((swimmer, index) => {
     const segment = document.createElement("div");
     segment.className = "best-stack-segment";
+    segment.style.setProperty("--swimmer-color", swimmerColor(swimmer));
     const label = document.createElement("span");
     label.className = "best-stack-label";
     label.textContent = `${index + 1} ${swimmer.name.split(" ")[0]}`;
@@ -333,6 +355,7 @@ async function showProfile(id) {
     currentSwimmerId = id;
     currentStandards = cuts;
     selectedComparison = new Map([[id, swimmer]]);
+    comparisonColors = new Map([[id, 0]]);
     ++compareSearchSequence;
     compareInput.value = "";
     compareResults.replaceChildren();
@@ -395,12 +418,41 @@ function renderComparison() {
     const chip = document.createElement("div");
     chip.className = `best-compare-person${id === currentSwimmerId ? " best-compare-base" : ""}`;
     chip.dataset.swimmerId = id;
+    chip.style.setProperty("--swimmer-color", swimmerPalette[comparisonColors.get(id) ?? 0]);
     chip.setAttribute("role", "listitem");
     chip.tabIndex = 0;
     chip.setAttribute("aria-label", `${swimmer.name}, position ${index + 1} of ${swimmers.length}. Drag to reorder or use Alt plus left or right arrow.`);
     const name = document.createElement("span");
     name.textContent = label;
     chip.append(name);
+    const colorButton = document.createElement("button");
+    colorButton.type = "button";
+    colorButton.className = "best-compare-color";
+    colorButton.setAttribute("aria-label", `Change color for ${swimmer.name}`);
+    colorButton.title = `Change color for ${swimmer.name}`;
+    const paletteIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    paletteIcon.setAttribute("viewBox", "0 0 24 24");
+    paletteIcon.setAttribute("aria-hidden", "true");
+    paletteIcon.setAttribute("fill", "none");
+    paletteIcon.setAttribute("stroke", "currentColor");
+    paletteIcon.setAttribute("stroke-width", "1.8");
+    const outline = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    outline.setAttribute("cx", "12");
+    outline.setAttribute("cy", "12");
+    outline.setAttribute("r", "9");
+    paletteIcon.append(outline);
+    for (const [cx, cy] of [[8, 9], [12, 7], [16, 10], [9, 15]]) {
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", String(cx));
+      dot.setAttribute("cy", String(cy));
+      dot.setAttribute("r", "1");
+      dot.setAttribute("fill", "currentColor");
+      dot.setAttribute("stroke", "none");
+      paletteIcon.append(dot);
+    }
+    colorButton.append(paletteIcon);
+    colorButton.addEventListener("click", () => cycleSwimmerColor(id));
+    chip.append(colorButton);
     if (id !== currentSwimmerId) {
       const remove = document.createElement("button");
       remove.type = "button";
@@ -419,6 +471,7 @@ function renderComparison() {
       remove.setAttribute("aria-label", `Remove ${swimmer.name} from comparison`);
       remove.addEventListener("click", () => {
         selectedComparison.delete(id);
+        comparisonColors.delete(id);
         renderComparison();
       });
       chip.append(remove);
@@ -434,7 +487,7 @@ function renderComparison() {
       dragging = false;
     }
     chip.addEventListener("pointerdown", (event) => {
-      if ((event.pointerType === "mouse" && event.button !== 0) || event.target.closest(".best-compare-remove")) return;
+      if ((event.pointerType === "mouse" && event.button !== 0) || event.target.closest(".best-compare-color, .best-compare-remove")) return;
       start = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
       chip.setPointerCapture(event.pointerId);
     });
@@ -525,6 +578,9 @@ compareForm.addEventListener("submit", async (event) => {
           if (!swimmer) throw new Error("Swimmer results could not be loaded.");
           if (selectedComparison.size >= 4) return;
           selectedComparison.set(id, swimmer);
+          const usedColors = new Set(comparisonColors.values());
+          const nextColor = swimmerPalette.findIndex((_, index) => !usedColors.has(index));
+          comparisonColors.set(id, nextColor < 0 ? 0 : nextColor);
           compareInput.value = "";
           compareResults.hidden = true;
           compareStatus.textContent = "";

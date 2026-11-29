@@ -144,18 +144,22 @@
 .best-compare-result:hover { background:#eaf2f6; }
 .best-compare-hint { margin:10px 0 0; color:var(--muted); font-size:12px; }
 .best-compare-selected { display:flex; flex-wrap:wrap; gap:7px; margin:6px 0 12px; }
-.best-compare-person { display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border:1px solid #b9cbd5; border-radius:999px; background:white; color:var(--navy); font-size:12px; font-weight:700; cursor:grab; touch-action:none; user-select:none; }
+.best-compare-person { display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border:1px solid var(--swimmer-color); border-radius:999px; background:var(--swimmer-color); color:white; font-size:12px; font-weight:700; cursor:grab; touch-action:none; user-select:none; }
 .best-compare-person:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 .best-compare-person.is-dragging { opacity:.5; cursor:grabbing; }
 .best-compare-person.drop-before { box-shadow:-4px 0 0 var(--blue); }
 .best-compare-person.drop-after { box-shadow:4px 0 0 var(--blue); }
-.best-compare-remove { display:grid; place-items:center; flex:none; width:24px; height:24px; margin:-3px -5px -3px 0; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; touch-action:auto; }
+.best-compare-remove,.best-compare-color { display:grid; place-items:center; flex:none; width:24px; height:24px; margin:-3px -5px -3px 0; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; touch-action:auto; }
 .best-compare-remove svg { display:block; width:14px; height:14px; }
-.best-compare-remove:hover,.best-compare-remove:focus-visible { background:#dce9f1; }
-.best-compare-base { border-color:var(--navy); background:var(--navy); color:white; }
+.best-compare-color svg { display:block; width:17px; height:17px; }
+.best-compare-remove:hover,.best-compare-remove:focus-visible,.best-compare-color:hover,.best-compare-color:focus-visible { background:#ffffff38; }
 .best-table td.best-stacked-cell { padding:0 !important; vertical-align:top; }
 .best-stack-segment { box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; min-height:58px; padding:3px 4px; }
 .best-stack-segment + .best-stack-segment { border-top:1px solid #cbd9e0; }
+.best-stacked-best .best-stack-segment { background:var(--swimmer-color); color:white; }
+.best-stacked-best .best-stack-segment + .best-stack-segment { border-top-color:#ffffff80; }
+.best-table .best-stacked-best .best-time-value,.best-table .best-stacked-best .best-swim-date,.best-stacked-best .best-stack-label { color:white; }
+.best-table .best-stacked-best .best-swim-date,.best-stacked-best .best-stack-label { opacity:.88; }
 .best-stack-segment.cut-met { box-shadow:inset 0 -4px #168054; }
 .best-stack-label { display:block; max-width:100%; overflow:hidden; color:var(--muted); font-size:10px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
 .best-stacked-cell .best-swim-date { margin-top:1px; }
