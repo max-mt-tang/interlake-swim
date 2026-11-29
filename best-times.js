@@ -11,6 +11,13 @@ const profileTeam = document.querySelector("#best-team");
 const tables = document.querySelector("#best-tables");
 const schoolClass = document.querySelector("#school-class");
 const teamRulesBody = document.querySelector("#best-team-rules-body");
+const comparison = document.querySelector("#best-comparison");
+const compareForm = document.querySelector("#compare-search-form");
+const compareInput = document.querySelector("#compare-query");
+const compareStatus = document.querySelector("#compare-status");
+const compareResults = document.querySelector("#compare-results");
+const compareSelected = document.querySelector("#compare-selected");
+const compareTables = document.querySelector("#compare-tables");
 const strokeNames = { 1: "FR", 2: "BK", 3: "BR", 4: "FL", 5: "IM" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
 const schoolCutOrder = ["kingco", "wildcard", "district", "state"];
@@ -18,10 +25,22 @@ let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
 let currentSwimmer = null;
+let currentSwimmerId = null;
 let currentStandards = null;
+let selectedComparison = new Map();
+let bestCompareButton;
 
 function normalize(value) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+async function findSwimmers(query) {
+  const words = normalize(query).split(" ");
+  const candidates = await shard("bestSearch", words[0].slice(0, 2)) || [];
+  return candidates.filter(([, name]) => {
+    const tokens = normalize(name).split(" ");
+    return words.every((word) => tokens.some((token) => token.startsWith(word)));
+  }).sort((a, b) => a[1].localeCompare(b[1]));
 }
 
 async function database() {
@@ -106,6 +125,7 @@ function bestTimeCell(row, best) {
   date.textContent = compactDate(best.date);
   td.append(time, date);
   row.append(td);
+  return td;
 }
 
 async function standards() {
@@ -222,7 +242,15 @@ async function showProfile(id) {
     profileMeta.hidden = !metadata.length;
     profileTeam.textContent = swimmer.team || "Pacific Northwest swimmer";
     currentSwimmer = swimmer;
+    currentSwimmerId = id;
     currentStandards = cuts;
+    selectedComparison = new Map([[id, swimmer]]);
+    ++compareSearchSequence;
+    compareInput.value = "";
+    compareResults.replaceChildren();
+    compareResults.hidden = true;
+    compareStatus.textContent = "";
+    if (bestCompareButton) toggleComparison(false);
     renderTables();
     results.hidden = true;
     profile.hidden = false;
@@ -253,6 +281,139 @@ function showResults(matches, truncated = false) {
   status.textContent = matches.length ? `${matches.length} swimmer${matches.length === 1 ? "" : "s"} shown.${truncated ? " Add more letters to narrow the search." : ""}` : "No swimmers found in the published results. Try another spelling.";
 }
 
+function renderComparison() {
+  const swimmers = [...selectedComparison.entries()];
+  compareSelected.replaceChildren();
+  for (const [id, swimmer] of swimmers) {
+    if (id === currentSwimmerId) {
+      const name = document.createElement("span");
+      name.className = "best-compare-person best-compare-base";
+      name.textContent = swimmer.name;
+      compareSelected.append(name);
+    } else {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "best-compare-person";
+      remove.textContent = `${swimmer.name} ×`;
+      remove.setAttribute("aria-label", `Remove ${swimmer.name} from comparison`);
+      remove.addEventListener("click", () => {
+        selectedComparison.delete(id);
+        renderComparison();
+      });
+      compareSelected.append(remove);
+    }
+  }
+  const full = swimmers.length >= 4;
+  compareInput.disabled = full;
+  compareForm.querySelector("button").disabled = full;
+  compareInput.placeholder = full ? "Four swimmers selected" : "Search swimmer name";
+  compareTables.replaceChildren();
+  for (const course of ["Y", "L"]) {
+    const keys = new Set(swimmers.flatMap(([, swimmer]) => Object.keys(swimmer.bests || {}).filter((key) => key.startsWith(`${course}:`))));
+    if (!keys.size) continue;
+    const ordered = [...keys].sort((a, b) => {
+      const [, ad, as] = a.split(":");
+      const [, bd, bs] = b.split(":");
+      return Number(as) - Number(bs) || Number(ad) - Number(bd);
+    });
+    const wrap = document.createElement("section");
+    wrap.className = "best-compare-table-wrap";
+    const heading = document.createElement("h3");
+    heading.textContent = courseNames[course];
+    const table = document.createElement("table");
+    table.className = "best-table best-compare-table";
+    table.style.minWidth = `${72 + swimmers.length * 150}px`;
+    const thead = document.createElement("thead");
+    const header = document.createElement("tr");
+    cell(header, "th", "Event");
+    for (const [, swimmer] of swimmers) {
+      const th = document.createElement("th");
+      th.textContent = swimmer.name;
+      th.title = swimmer.team || swimmer.name;
+      header.append(th);
+    }
+    thead.append(header);
+    table.append(thead);
+    const body = document.createElement("tbody");
+    for (const key of ordered) {
+      const [, distance, stroke] = key.split(":");
+      const row = document.createElement("tr");
+      cell(row, "td", `${distance} ${strokeNames[stroke]}`);
+      const fastest = Math.min(...swimmers.map(([, swimmer]) => swimmer.bests?.[key]?.centiseconds ?? Infinity));
+      for (const [, swimmer] of swimmers) {
+        const best = swimmer.bests?.[key];
+        if (!best) {
+          cell(row, "td", "—");
+          continue;
+        }
+        const td = bestTimeCell(row, best);
+        if (best.centiseconds === fastest && swimmers.length > 1) {
+          td.classList.add("best-compare-fastest");
+          td.title = "Fastest of selected swimmers";
+        }
+      }
+      body.append(row);
+    }
+    table.append(body);
+    wrap.append(heading, table);
+    compareTables.append(wrap);
+  }
+}
+
+function toggleComparison(open) {
+  comparison.hidden = !open;
+  profile.classList.toggle("best-comparing", open);
+  bestCompareButton.textContent = open ? "Show cuts" : "Compare swimmers";
+  bestCompareButton.setAttribute("aria-expanded", String(open));
+  bestExpandButton.hidden = open;
+  if (open) {
+    renderComparison();
+    compareInput.focus();
+  }
+}
+
+let compareSearchSequence = 0;
+compareForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const query = normalize(compareInput.value);
+  if (query.length < 2 || selectedComparison.size >= 4) return;
+  const sequence = ++compareSearchSequence;
+  compareStatus.textContent = "Searching…";
+  compareResults.hidden = true;
+  try {
+    const matches = (await findSwimmers(query)).filter(([id]) => !selectedComparison.has(id));
+    if (sequence !== compareSearchSequence) return;
+    compareResults.replaceChildren();
+    for (const [id, name, team] of matches.slice(0, 12)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "best-compare-result";
+      button.textContent = `${name}${team ? ` · ${team}` : ""}`;
+      button.addEventListener("click", async () => {
+        ++compareSearchSequence;
+        compareStatus.textContent = `Adding ${name}…`;
+        try {
+          const swimmer = (await shard("bestDetails", id.slice(0, 2)))?.[id];
+          if (!swimmer) throw new Error("Swimmer results could not be loaded.");
+          if (selectedComparison.size >= 4) return;
+          selectedComparison.set(id, swimmer);
+          compareInput.value = "";
+          compareResults.hidden = true;
+          compareStatus.textContent = "";
+          renderComparison();
+        } catch (error) {
+          compareStatus.textContent = error.message || "Could not add this swimmer.";
+        }
+      });
+      compareResults.append(button);
+    }
+    compareResults.hidden = !matches.length;
+    compareStatus.textContent = matches.length ? "Choose a swimmer to add." : "No matching swimmers found.";
+  } catch {
+    if (sequence === compareSearchSequence) compareStatus.textContent = "Search is unavailable right now.";
+  }
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const query = normalize(input.value);
@@ -264,13 +425,7 @@ form.addEventListener("submit", async (event) => {
   profile.hidden = true;
   results.hidden = true;
   try {
-    const queryTokens = query.split(" ");
-    const prefix = queryTokens[0].slice(0, 2);
-    const candidates = await shard("bestSearch", prefix) || [];
-    const matches = candidates.filter(([, name]) => {
-      const tokens = normalize(name).split(" ");
-      return queryTokens.every((word) => tokens.some((token) => token.startsWith(word)));
-    }).sort((a, b) => a[1].localeCompare(b[1]));
+    const matches = await findSwimmers(query);
     showResults(matches.slice(0, 80), matches.length > 80);
     history.replaceState(null, "", location.pathname);
   } catch {
@@ -314,7 +469,14 @@ bestExpandButton.setAttribute("aria-controls", bestViewDialog.id);
 const bestProfileActions = document.createElement("div");
 bestProfileActions.className = "best-profile-actions";
 profile.querySelector(".best-profile-header").append(bestProfileActions);
-bestProfileActions.append(bestExpandButton);
+bestCompareButton = document.createElement("button");
+bestCompareButton.type = "button";
+bestCompareButton.className = "button button-outline best-compare-toggle";
+bestCompareButton.textContent = "Compare swimmers";
+bestCompareButton.setAttribute("aria-controls", comparison.id);
+bestCompareButton.setAttribute("aria-expanded", "false");
+bestCompareButton.addEventListener("click", () => toggleComparison(comparison.hidden));
+bestProfileActions.append(bestCompareButton, bestExpandButton);
 let bestOwnsFullscreen = false;
 
 bestExpandButton.addEventListener("click", () => {

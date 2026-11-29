@@ -129,6 +129,28 @@
 
 .best-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .best-profile-actions .button { min-height: 44px; padding: 6px 10px; gap: 6px; font-size: 14px; }
+.best-profile-actions .best-expand[hidden] { display:none; }
+.best-comparing .best-standards-controls,.best-comparing #best-tables,.best-comparing .best-team-rules { display:none; }
+.best-comparison { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+.best-compare-search label { display:block; margin-bottom:5px; font-weight:700; }
+.best-compare-search > div { display:flex; gap:8px; max-width:620px; }
+.best-compare-search input { min-width:0; flex:1; padding:9px 12px; border:1px solid #b9cbd5; border-radius:7px; font-size:16px; }
+.best-compare-search .button { min-width:72px; }
+#compare-status { margin:7px 0; color:var(--muted); font-size:13px; }
+.best-compare-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px; max-width:950px; margin:8px 0; }
+.best-compare-result { min-height:40px; padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--navy); text-align:left; }
+.best-compare-result:hover { background:#eaf2f6; }
+.best-compare-selected { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+.best-compare-person { padding:6px 10px; border:1px solid #b9cbd5; border-radius:999px; background:white; color:var(--navy); font-size:12px; font-weight:700; }
+.best-compare-base { border-color:var(--navy); background:var(--navy); color:white; }
+.best-compare-table-wrap { max-height:min(75vh,760px); margin-top:16px; overflow:auto; }
+.best-compare-table-wrap h3 { margin:0 0 8px; }
+.best-compare-table th:nth-child(2),.best-compare-table td:nth-child(2) { width:auto; }
+.best-compare-table th:not(:first-child),.best-compare-table td:not(:first-child) { width:150px; }
+.best-compare-table th:first-child,.best-compare-table td:first-child { position:sticky; left:0; z-index:2; width:72px; background:white; }
+.best-compare-table thead th { position:sticky; top:0; z-index:4; border-top:1px solid #cbd9e0; background:#eaf2f6; }
+.best-compare-table thead th:first-child { z-index:5; background:#eaf2f6; }
+.best-compare-table td.best-compare-fastest { background:#effaf4; box-shadow:inset 0 -4px #168054; }
 .best-expand .icon { width: 16px; height: 16px; }
 body.best-table-expanded { overflow: hidden; }
 .best-expanded-dialog {
@@ -151,6 +173,7 @@ body.best-table-expanded { overflow: hidden; }
 .best-expanded-dialog .best-standards-controls { display: none; }
 .best-expanded-dialog .best-expand { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .best-expanded-dialog .best-expand span { display: none; }
+.best-expanded-dialog .best-compare-toggle { display:none; }
 .best-expanded-dialog #best-tables { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .best-expanded-dialog #best-tables .best-table-wrap { max-height: none; overflow: visible; margin-top: 8px; }
 .best-expanded-dialog #best-tables .best-table-wrap:first-child { margin-top: 0; }
@@ -166,4 +189,8 @@ body.best-table-expanded { overflow: hidden; }
   .best-page > .best-profile .best-profile-actions { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
   .best-page > .best-profile .best-profile-header .eyebrow,
   .best-page > .best-profile .best-profile-header h2 { padding-inline-end: 104px; overflow-wrap: anywhere; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .best-page > .best-profile .best-profile-actions { position:static; margin-top:8px; }
+  .best-page > .best-profile .best-expand { position:absolute; inset-block-start:0; inset-inline-end:0; }
 }
