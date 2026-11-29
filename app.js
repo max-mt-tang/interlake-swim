@@ -506,6 +506,13 @@ function setNavigation(open) {
 
 $('#nav-toggle').addEventListener('click', () => setNavigation($('#nav-toggle').getAttribute('aria-expanded') !== 'true'));
 $('#main-nav').addEventListener('click', event => { if (event.target.closest('a')) setNavigation(false); });
+document.addEventListener('click', event => {
+  if (!event.target.closest('.site-header')) setNavigation(false);
+});
+// Reset the menu when rotating the phone or crossing the desktop breakpoint.
+for (const query of ['(max-width: 900px)', '(orientation: landscape) and (max-height: 600px) and (max-width: 1100px)']) {
+  window.matchMedia(query).addEventListener('change', () => setNavigation(false));
+}
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && $('#nav-toggle').getAttribute('aria-expanded') === 'true') {
     setNavigation(false);

@@ -928,3 +928,34 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 .postseason-table thead th:not(:last-child) {
   border-right: 1px solid #9fbfd3;
 }
+
+/* Save vertical space on phones held sideways, including wider phones. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  html { scroll-padding-top: 60px; }
+  .header-inner { min-height: 48px; gap: 12px; }
+  .brand { gap: 10px; }
+  .brand img { width: 118px; height: 36px; }
+  .brand-sport { padding-left: 10px; font-size: 18px; letter-spacing: .5px; }
+  .brand-sport::after { display: none; }
+  .nav-toggle { display: inline-flex !important; flex-shrink: 0; width: 44px; height: 44px; }
+  #main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 4px 12px;
+    padding: 8px 18px;
+    max-height: calc(100dvh - 49px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 20px #0d284510;
+  }
+  .nav-open #main-nav { display: grid; }
+  #main-nav a { min-height: 44px; padding: 8px 12px; border-radius: 5px; font-size: 13px; }
+  #main-nav a.active { box-shadow: none; background: #eef4f7; }
+}
