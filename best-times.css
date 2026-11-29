@@ -88,6 +88,8 @@
   .best-page > .best-profile { padding: 12px; }
 }
 @media (orientation: landscape) and (max-height: 600px) and (max-width: 1400px) {
+  html { scroll-padding-top: 16px; }
+  .site-header { position: static; }
   .header-inner { min-height: 48px; gap: 12px; }
   .brand img { width: 118px; height: 36px; }
   .brand-sport::after { display: none; }
