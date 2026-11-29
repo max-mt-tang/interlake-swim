@@ -13,7 +13,7 @@ const schoolCutNote = document.querySelector("#school-cut-note");
 const teamRulesBody = document.querySelector("#best-team-rules-body");
 const strokeNames = { 1: "FR", 2: "BK", 3: "BR", 4: "FL", 5: "IM" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
-const schoolCutOrder = ["kingco", "district", "wildcard", "state"];
+const schoolCutOrder = ["kingco", "wildcard", "district", "state"];
 let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
