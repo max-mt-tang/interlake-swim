@@ -186,7 +186,7 @@ body.best-table-expanded { overflow: hidden; }
 .best-expanded-dialog .best-standards-controls { display: none; }
 .best-expanded-dialog .best-expand { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .best-expanded-dialog .best-expand span { display: none; }
-.best-expanded-dialog .best-compare-toggle { display:none; }
+.best-expanded-dialog .best-compare-toggle,.best-expanded-dialog #best-comparison { display:none; }
 .best-expanded-dialog #best-tables { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .best-expanded-dialog #best-tables .best-table-wrap { max-height: none; overflow: visible; margin-top: 8px; }
 .best-expanded-dialog #best-tables .best-table-wrap:first-child { margin-top: 0; }
