@@ -301,7 +301,21 @@ document.body.append(bestViewDialog);
 const bestExpandButton = document.createElement("button");
 bestExpandButton.type = "button";
 bestExpandButton.className = "button button-outline best-expand";
-bestExpandButton.textContent = "Expand table";
+function setBestViewButton(expanded) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("icon");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", expanded ? "M6 6l12 12M18 6 6 18" : "M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5");
+  svg.append(path);
+  const label = document.createElement("span");
+  label.textContent = expanded ? "Close" : "Expand";
+  bestExpandButton.replaceChildren(svg, label);
+  bestExpandButton.setAttribute("aria-label", expanded ? "Close table view" : "Expand personal best table");
+  bestExpandButton.title = expanded ? "Close table view" : "Expand personal best table";
+}
+setBestViewButton(false);
 bestExpandButton.setAttribute("aria-haspopup", "dialog");
 bestExpandButton.setAttribute("aria-controls", bestViewDialog.id);
 const bestProfileActions = document.createElement("div");
@@ -318,7 +332,8 @@ bestExpandButton.addEventListener("click", () => {
   }
   bestViewDialog.append(profile);
   document.body.classList.add("best-table-expanded");
-  bestExpandButton.textContent = "Close table view";
+  setBestViewButton(true);
+  profileName.title = profileName.textContent;
   bestViewDialog.showModal();
   bestExpandButton.focus();
   // Keep the modal usable when Safari or browser policy rejects fullscreen.
@@ -333,7 +348,7 @@ bestExpandButton.addEventListener("click", () => {
 bestViewDialog.addEventListener("close", () => {
   bestViewMarker.after(profile);
   document.body.classList.remove("best-table-expanded");
-  bestExpandButton.textContent = "Expand table";
+  setBestViewButton(false);
   if (bestOwnsFullscreen && document.fullscreenElement) {
     document.exitFullscreen().catch(() => {});
   }
