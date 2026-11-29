@@ -146,10 +146,12 @@
 .best-compare-hint { margin:10px 0 0; color:var(--muted); font-size:12px; }
 .best-compare-selected { display:flex; flex-wrap:wrap; gap:7px; margin:6px 0 12px; }
 .best-compare-person { display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border:1px solid var(--swimmer-color); border-radius:999px; background:var(--swimmer-color); color:white; font-size:12px; font-weight:700; cursor:grab; touch-action:none; user-select:none; }
+.best-compare-grip { display:block; flex:none; width:12px; height:18px; opacity:.8; }
 .best-compare-person:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-.best-compare-person.is-dragging { opacity:.5; cursor:grabbing; }
-.best-compare-person.drop-before { box-shadow:-4px 0 0 var(--blue); }
-.best-compare-person.drop-after { box-shadow:4px 0 0 var(--blue); }
+.best-compare-person.is-dragging { opacity:.3; cursor:grabbing; }
+.best-compare-drag-ghost { position:fixed; z-index:9999; box-sizing:border-box; margin:0; pointer-events:none; box-shadow:0 12px 30px #102b4680; cursor:grabbing; }
+.best-compare-person.drop-before { outline:2px solid #f4c64e; box-shadow:-6px 0 0 #f4c64e; }
+.best-compare-person.drop-after { outline:2px solid #f4c64e; box-shadow:6px 0 0 #f4c64e; }
 .best-compare-remove,.best-compare-color { display:grid; place-items:center; flex:none; width:24px; height:24px; margin:-3px -5px -3px 0; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; touch-action:auto; }
 .best-compare-remove svg { display:block; width:14px; height:14px; }
 .best-compare-color svg { display:block; width:17px; height:17px; }

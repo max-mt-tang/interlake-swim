@@ -429,6 +429,19 @@ function renderComparison() {
     chip.setAttribute("role", "listitem");
     chip.tabIndex = 0;
     chip.setAttribute("aria-label", `${swimmer.name}, position ${index + 1} of ${swimmers.length}. Drag to reorder or use Alt plus left or right arrow.`);
+    const grip = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    grip.setAttribute("viewBox", "0 0 12 18");
+    grip.setAttribute("aria-hidden", "true");
+    grip.classList.add("best-compare-grip");
+    for (const x of [3, 9]) for (const y of [4, 9, 14]) {
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", String(x));
+      dot.setAttribute("cy", String(y));
+      dot.setAttribute("r", "1.3");
+      dot.setAttribute("fill", "currentColor");
+      grip.append(dot);
+    }
+    chip.append(grip);
     const name = document.createElement("span");
     name.textContent = label;
     chip.append(name);
@@ -486,9 +499,12 @@ function renderComparison() {
     let start = null;
     let dragging = false;
     let hover = null;
+    let ghost = null;
     function clearDrag() {
       chip.classList.remove("is-dragging");
       hover?.classList.remove("drop-before", "drop-after");
+      ghost?.remove();
+      ghost = null;
       hover = null;
       start = null;
       dragging = false;
@@ -501,8 +517,23 @@ function renderComparison() {
     chip.addEventListener("pointermove", (event) => {
       if (!start || event.pointerId !== start.pointerId) return;
       if (!dragging && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) return;
-      dragging = true;
-      chip.classList.add("is-dragging");
+      if (!dragging) {
+        dragging = true;
+        const rect = chip.getBoundingClientRect();
+        chip.classList.add("is-dragging");
+        ghost = chip.cloneNode(true);
+        ghost.classList.remove("is-dragging");
+        ghost.classList.add("best-compare-drag-ghost");
+        ghost.setAttribute("aria-hidden", "true");
+        ghost.setAttribute("inert", "");
+        ghost.tabIndex = -1;
+        ghost.style.left = `${rect.left}px`;
+        ghost.style.top = `${rect.top}px`;
+        ghost.style.width = `${rect.width}px`;
+        ghost.style.height = `${rect.height}px`;
+        document.body.append(ghost);
+      }
+      ghost.style.transform = `translate3d(${event.clientX - start.x}px, ${event.clientY - start.y}px, 0) scale(1.05)`;
       hover?.classList.remove("drop-before", "drop-after");
       hover = document.elementFromPoint(event.clientX, event.clientY)?.closest(".best-compare-person");
       if (hover === chip) hover = null;
