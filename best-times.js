@@ -537,8 +537,9 @@ function setCompareButton(open) {
   lines.setAttribute("d", "M3 4h7v16H3zM14 4h7v16h-7zM5 9h3m-3 5h3m8-5h3m-3 5h3");
   icon.append(lines);
   const label = document.createElement("span");
-  label.textContent = open ? "Done comparing" : "Compare swimmers";
+  label.textContent = open ? "Done" : "Compare";
   bestCompareButton.replaceChildren(icon, label);
+  bestCompareButton.setAttribute("aria-label", open ? "Done comparing swimmers" : "Compare swimmer times");
 }
 
 function toggleComparison(open) {
