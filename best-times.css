@@ -137,7 +137,7 @@
 .best-comparison { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
 .best-compare-search label { display:block; margin-bottom:5px; font-weight:700; }
 .best-compare-search > div { display:flex; gap:8px; max-width:620px; }
-.best-compare-search input { min-width:0; flex:1; padding:9px 12px; border:1px solid #b9cbd5; border-radius:7px; font-size:16px; }
+.best-compare-search input { position:relative; z-index:1; min-width:0; flex:1; padding:9px 12px; border:1px solid #b9cbd5; border-radius:7px; font-size:16px; touch-action:manipulation; -webkit-user-select:text; user-select:text; }
 .best-compare-search .button { min-width:72px; }
 #compare-status { margin:7px 0; color:var(--muted); font-size:13px; }
 .best-compare-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px; max-width:950px; margin:8px 0; }

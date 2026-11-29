@@ -47,6 +47,13 @@ function addSearchIcon(button) {
 addSearchIcon(form.querySelector("button"));
 addSearchIcon(compareForm.querySelector("button"));
 
+function enableCompareSearch() {
+  compareInput.disabled = false;
+  compareForm.querySelector("button").disabled = false;
+}
+enableCompareSearch();
+window.addEventListener("pageshow", enableCompareSearch);
+
 let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
@@ -517,8 +524,7 @@ function renderComparison() {
     });
     compareSelected.append(chip);
   }
-  compareInput.disabled = false;
-  compareForm.querySelector("button").disabled = false;
+  enableCompareSearch();
   compareInput.placeholder = "Search swimmer name";
   renderTables();
 }
