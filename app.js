@@ -138,19 +138,31 @@ function time(value) {
 }
 
 function calendarTime(event) {
+  if (event.type === 'USA Swimming') return 'Club meet · session times from host';
   return time(event.time) + (event.end_time ? '–' + time(event.end_time) : '');
+}
+
+function clubMeetDates(meet) {
+  const days = [];
+  for (let day = new Date(meet.start + 'T12:00:00Z'); day <= new Date(meet.end + 'T12:00:00Z'); day.setUTCDate(day.getUTCDate() + 1)) {
+    days.push({ published: 'TRUE', date: day.toISOString().slice(0, 10), time: '', end_time: '', type: 'USA Swimming', title: meet.title,
+      location: 'King County Aquatic Center', notes: `USA Swimming / Pacific Northwest Swimming club meet, not an Interlake high school meet. ${date(meet.start, { month: 'short', day: 'numeric' })}–${date(meet.end)}. Club participation and session times come from your club and meet host.${meet.note ? '\n' + meet.note : ''}`,
+      link: PNS_CALENDAR_URL, series_start: meet.start, series_end: meet.end });
+  }
+  return days;
 }
 
 function calendarClass(event) {
   if (event.type === 'Practice') return event.title.toLowerCase().includes('diving') ? 'dive' : 'swim';
+  if (event.type === 'USA Swimming') return 'club';
   if (event.type === 'Team event') return 'team';
   return event.type === 'Home meet' ? 'home' : event.type === 'WA State' ? 'state' : 'meet';
 }
 
 function sportBadge(event) {
   const kind = calendarClass(event);
-  const labels = { swim: 'SWIM', dive: 'DIVE', home: 'HOME MEET', meet: event.type === 'Dual meet' ? 'AWAY MEET' : event.type.toUpperCase(), state: 'STATE', team: 'TEAM EVENT' };
-  const icons = { swim: 'swimmer', dive: 'diver', home: 'house', meet: 'map-pin', state: 'trophy', team: 'calendar-days' };
+  const labels = { swim: 'SWIM', dive: 'DIVE', home: 'HOME MEET', meet: event.type === 'Dual meet' ? 'DUAL MEET' : event.type.toUpperCase(), state: 'STATE', team: 'TEAM EVENT', club: 'USA SWIMMING / PNS' };
+  const icons = { swim: 'swimmer', dive: 'diver', home: 'house', meet: 'map-pin', state: 'trophy', team: 'calendar-days', club: 'trophy' };
   const badge = el('span', null, 'sport-badge');
   if (icons[kind]) badge.append(icon(icons[kind]));
   badge.append(el('span', labels[kind]));
@@ -235,7 +247,7 @@ function renderHome() {
     $('#home-meet-title').textContent = meet.title;
     $('#home-meet-month').textContent = date(meet.date, { month: 'short' }).toUpperCase();
     $('#home-meet-day').textContent = Number(meet.date.slice(8));
-    $('#home-meet-kind').textContent = meet.type === 'Home meet' ? (meet.senior_night === 'TRUE' ? 'HOME · SENIOR NIGHT' : 'HOME MEET') : meet.type === 'WA State' ? 'State' : 'Away meet';
+    $('#home-meet-kind').textContent = meet.type === 'Home meet' ? (meet.senior_night === 'TRUE' ? 'HOME · SENIOR NIGHT' : 'HOME MEET') : meet.type === 'WA State' ? 'State' : 'Dual meet';
     $('#home-meet-time').textContent = date(meet.date) + ' · ' + calendarTime(meet) + ' PT';
     $('#home-meet-pool').replaceChildren(poolLink(meet.location));
     const arrivalNote = meet.notes?.split('\n').find(line => line.startsWith('Arrive at ') && line.includes('no later than'));
@@ -277,20 +289,21 @@ function renderHome() {
 }
 
 function showCalendarEvent(event) {
-  $('#cal-event-type').textContent = event.senior_night === 'TRUE' ? 'HOME MEET · SENIOR NIGHT' : event.type;
+  $('#cal-event-type').textContent = event.senior_night === 'TRUE' ? 'HOME MEET · SENIOR NIGHT' : event.type === 'USA Swimming' ? 'USA SWIMMING / PNS · CLUB MEET' : event.type;
   $('#cal-event-title').textContent = event.title;
-  $('#cal-event-time').textContent = valid(event.date) ? date(event.date) + ' · ' + calendarTime(event) + ' PT' : 'Date and time to be announced';
+  $('#cal-event-time').textContent = event.type === 'USA Swimming' ? `${date(event.series_start)} – ${date(event.series_end)} · Session times from host` : valid(event.date) ? date(event.date) + ' · ' + calendarTime(event) + ' PT' : 'Date and time to be announced';
   const pool = POOL_DIRECTORY[event.location];
   $('#cal-event-location').replaceChildren(poolLink(event.location));
   const notes = $('#cal-event-notes');
   notes.replaceChildren(...(event.notes || '').split('\n').map(line =>
     el('span', line, event.title === 'Interlake vs. Bellevue' && line.startsWith('Arrive at ') ? 'arrival-reminder' : 'note-line')));
+  if (event.type === 'USA Swimming' && events.some(item => item.date === event.date && ['Dual meet', 'Home meet', 'WA State'].includes(item.type))) notes.append(el('span', 'This date also has an Interlake high school meet.', 'arrival-reminder'));
   notes.hidden = !event.notes;
   const links = $('#cal-event-links');
   links.replaceChildren();
   const query = pool ? pool.name + ', ' + pool.address : event.location;
   if (query) links.append(link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), 'Pool directions', 'button button-outline'));
-  const extra = link(event.link, event.type === 'Dual meet' ? 'Meet sign-up' : 'Official event details', 'button');
+  const extra = link(event.link, event.type === 'Dual meet' ? 'Meet sign-up' : event.type === 'USA Swimming' ? 'PNS meet calendar' : 'Official event details', 'button');
   if (extra) links.append(extra);
   $('#cal-dialog').showModal();
 }
@@ -325,7 +338,9 @@ function renderMonth(key, year, month, count) {
           const badge = sportBadge(event);
           if (badge) button.append(badge);
           button.type = 'button';
-          button.append(el('strong', calendarTime(event)), el('span', event.title.replace('Interlake vs. ', 'vs. ').replace(' · 3A boys swim & dive', '')));
+          button.append(el('strong', event.type === 'USA Swimming' ? `${date(event.series_start, { month: 'short', day: 'numeric' })}–${date(event.series_end, { day: 'numeric' })}` : calendarTime(event)), el('span', event.title.replace('Interlake vs. ', 'vs. ').replace(' · 3A boys swim & dive', '')));
+          if (event.type === 'USA Swimming' && events.some(item => item.date === keyDate && ['Dual meet', 'Home meet', 'WA State'].includes(item.type))) button.append(el('span', 'Also: Interlake meet', 'cal-overlap'));
+          if (['Dual meet', 'Home meet', 'WA State'].includes(event.type) && events.some(item => item.date === keyDate && item.type === 'USA Swimming')) button.append(el('span', 'Also: PNS club meet', 'cal-overlap'));
           button.setAttribute('aria-label', `${event.title}, ${date(event.date)}, ${calendarTime(event)}`);
           button.addEventListener('click', () => showCalendarEvent(event));
           cell.append(button);
@@ -363,7 +378,9 @@ function renderAgenda(key, count) {
       const content = el('span');
       const badge = sportBadge(event);
       if (badge) content.append(badge);
-      content.append(el('span', calendarTime(event), 'agenda-time'), el('span', (event.type === 'Home meet' ? 'HOME MEET · ' : '') + event.title, 'agenda-title'), el('span', POOL_DIRECTORY[event.location]?.name || event.location, 'agenda-location'));
+      content.append(el('span', event.type === 'USA Swimming' ? `${date(event.series_start, { month: 'short', day: 'numeric' })}–${date(event.series_end, { day: 'numeric' })} · Club meet` : calendarTime(event), 'agenda-time'), el('span', (event.type === 'Home meet' ? 'HOME MEET · ' : '') + event.title, 'agenda-title'), el('span', POOL_DIRECTORY[event.location]?.name || event.location, 'agenda-location'));
+      if (event.type === 'USA Swimming' && monthlyEvents.some(item => item.date === keyDate && ['Dual meet', 'Home meet', 'WA State'].includes(item.type))) content.append(el('span', 'Also: Interlake meet', 'agenda-overlap'));
+      if (['Dual meet', 'Home meet', 'WA State'].includes(event.type) && monthlyEvents.some(item => item.date === keyDate && item.type === 'USA Swimming')) content.append(el('span', 'Also: PNS club meet', 'agenda-overlap'));
       button.append(content, icon('chevron-right'));
       button.setAttribute('aria-label', `${event.title}, ${date(event.date)}, ${calendarTime(event)}`);
       button.addEventListener('click', () => showCalendarEvent(event));
@@ -456,7 +473,7 @@ function renderMeets() {
     dateCell.append(el('strong', date(event.date)));
     const timeCell = el('td', time(event.time), 'meet-start');
     const matchup = el('td', null, 'meet-matchup');
-    matchup.append(el('strong', event.title.replace('Senior Night · ', '').replace(' @ ', ' vs. ')), el('span', isHome ? (event.senior_night === 'TRUE' ? 'HOME MEET · SENIOR NIGHT' : 'HOME MEET') : 'AWAY MEET', 'meet-badge ' + (isHome ? 'home-badge' : 'away-badge')));
+    matchup.append(el('strong', event.title.replace('Senior Night · ', '').replace(' @ ', ' vs. ')), el('span', isHome ? (event.senior_night === 'TRUE' ? 'HOME MEET · SENIOR NIGHT' : 'HOME MEET') : 'DUAL MEET', 'meet-badge ' + (isHome ? 'home-badge' : 'away-badge')));
     if (event.senior_night === 'TRUE') matchup.append(el('span', 'A small party celebrating our seniors.', 'cell-detail'));
     if (event.volunteer_note) matchup.append(el('span', event.volunteer_note, 'cell-detail'));
     const poolCell = el('td');
@@ -559,7 +576,7 @@ async function init() {
   ]);
   if (results[0].status === 'fulfilled') renderPosts(results[0].value);
   else $('#posts').textContent = 'Updates could not load. Please refresh or contact the coach.';
-  events = [...(results[1].status === 'fulfilled' ? results[1].value : LOCAL_EVENTS)].sort((a, b) => eventKey(a).localeCompare(eventKey(b)));
+  events = [...(results[1].status === 'fulfilled' ? results[1].value : LOCAL_EVENTS), ...PNS_MEETS.flatMap(clubMeetDates)].sort((a, b) => eventKey(a).localeCompare(eventKey(b)));
   renderHome();
   renderCalendar();
   renderPendingEvents();

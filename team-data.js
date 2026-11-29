@@ -334,6 +334,14 @@ const LOCAL_EVENTS = [
   }
 ];
 
+// PNS club meets are shown for planning only; they are not Interlake team meets.
+const PNS_MEETS = [
+  { start: '2026-12-10', end: '2026-12-13', title: 'PN 14&U Short Course Championships' },
+  { start: '2026-12-17', end: '2026-12-20', title: 'Washington State Senior Short Course Championships', note: 'Host was not assigned in the published PNS calendar; confirm details with your club.' },
+  { start: '2027-01-14', end: '2027-01-17', title: '50th Annual Washington Open' }
+];
+const PNS_CALENDAR_URL = 'https://www.pns.org/pnws2/UserFiles/File/BODMinutes/2026-27-pns-meet-calendar_026536.pdf';
+
 const POOL_DIRECTORY = {
   "Edgebrook": {
     "name": "Edgebrook",
