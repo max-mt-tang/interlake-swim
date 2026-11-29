@@ -98,7 +98,7 @@ function renderTable(course, entries, data) {
   title.textContent = courseNames[course];
   wrap.append(title);
   const table = document.createElement("table");
-  table.className = "best-table";
+  table.className = `best-table best-table-${course === "Y" ? "yards" : "meters"}`;
   const head = document.createElement("thead");
   const header = document.createElement("tr");
   for (const label of ["Event", "Best time", "Date"]) cell(header, "th", label);
