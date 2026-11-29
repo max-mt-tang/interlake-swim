@@ -110,3 +110,17 @@
   #best-tables .best-table-wrap { max-height: 65dvh; overflow: auto; }
   #best-tables .best-table thead th { top: 0; }
 }
+
+/* Fit more events and qualifying columns without shrinking the times. */
+.best-page.page-shell { --best-event-width: 72px; --best-time-width: 84px; }
+#best-tables .best-table th, #best-tables .best-table td { padding: 3px 4px; line-height: 1.2; }
+#best-tables .best-table th { padding-block: 6px; }
+.best-table .best-swim-date { margin-top: 2px; font-size: 11px; }
+.best-table .cut-gap { margin-top: 1px; }
+@media (max-width: 1200px) {
+  .best-table-yards { min-width: calc(748px + var(--best-event-width) + var(--best-time-width)); }
+  .best-table-meters { min-width: calc(476px + var(--best-event-width) + var(--best-time-width)); }
+}
+@media (max-width: 700px) {
+  .best-page.page-shell { --best-event-width: 60px; --best-time-width: 72px; }
+}
