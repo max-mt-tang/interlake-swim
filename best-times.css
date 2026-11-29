@@ -1,7 +1,7 @@
 .best-nav { display:flex; align-items:center; gap:22px; font-size:14px; font-weight:700; }
 .best-nav a { text-decoration:none; }
 .best-nav span { color:var(--navy); }
-.best-page.page-shell { --best-sticky-top:76px; --best-event-width:96px; --best-time-width:100px; width:min(calc(100% - 32px), 1850px); padding:64px 0 100px; }
+.best-page.page-shell { --best-sticky-top:76px; --best-event-width: 56px; --best-time-width: 62px; width:min(calc(100% - 32px), 1850px); padding:64px 0 100px; }
 .best-intro { max-width:780px; }
 .best-intro .eyebrow { color:var(--blue); }
 .best-intro h1 { margin:0 0 12px; font-size:clamp(44px,6vw,76px); letter-spacing:-2px; }
@@ -59,7 +59,7 @@
 .best-team-rules p { color:var(--muted); font-size:13px; }
 .best-source { max-width:900px; margin-top:45px; color:var(--muted); font-size:13px; }
 @media(max-width:1200px) { .best-page.page-shell { --best-sticky-top:0px; } #best-tables .best-table-wrap { max-height:min(75vh, 760px); overflow:auto; } .best-table-yards { min-width:calc(884px + var(--best-event-width) + var(--best-time-width)); } .best-table-meters { min-width:calc(564px + var(--best-event-width) + var(--best-time-width)); } }
-@media(max-width:700px) { .header-inner { min-height:76px; } .brand img { width:140px; height:auto; } .brand-sport { display:none; } .best-nav { gap:10px; font-size:12px; } .best-page.page-shell { --best-event-width:66px; --best-time-width:76px; width:calc(100% - 16px); padding-top:36px; } .best-profile { padding:12px; } .best-profile-header { flex-direction:column; } .best-table td:first-child { font-size:11px; } .best-table .best-time-value { font-size:12px; } }
+@media(max-width:700px) { .header-inner { min-height:76px; } .brand img { width:140px; height:auto; } .brand-sport { display:none; } .best-nav { gap:10px; font-size:12px; } .best-page.page-shell { --best-event-width: 52px; --best-time-width: 60px; width:calc(100% - 16px); padding-top:36px; } .best-profile { padding:12px; } .best-profile-header { flex-direction:column; } .best-table td:first-child { font-size:11px; } .best-table .best-time-value { font-size:12px; } }
 
 /* Keep search and results visible without a large title banner. */
 .best-page.page-shell { padding-top: 16px; }
@@ -112,7 +112,7 @@
 }
 
 /* Fit more events and qualifying columns without shrinking the times. */
-.best-page.page-shell { --best-event-width: 72px; --best-time-width: 84px; }
+.best-page.page-shell { --best-event-width: 56px; --best-time-width: 62px; }
 #best-tables .best-table th, #best-tables .best-table td { padding: 3px 4px; line-height: 1.2; }
 #best-tables .best-table th { padding-block: 6px; }
 .best-table .best-swim-date { margin-top: 2px; font-size: 11px; }
@@ -122,7 +122,7 @@
   .best-table-meters { min-width: calc(476px + var(--best-event-width) + var(--best-time-width)); }
 }
 @media (max-width: 700px) {
-  .best-page.page-shell { --best-event-width: 60px; --best-time-width: 72px; }
+  .best-page.page-shell { --best-event-width: 52px; --best-time-width: 60px; }
 }
 
 .best-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
@@ -130,7 +130,7 @@
 .best-expand .icon { width: 16px; height: 16px; }
 body.best-table-expanded { overflow: hidden; }
 .best-expanded-dialog {
-  --best-event-width: 72px; --best-time-width: 84px; --best-sticky-top: 0px;
+  --best-event-width: 56px; --best-time-width: 62px; --best-sticky-top: 0px;
   width: 100vw; max-width: none; height: 100dvh; max-height: none;
   margin: 0; border: 0; background: white; color: var(--text);
   padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
@@ -154,5 +154,5 @@ body.best-table-expanded { overflow: hidden; }
 .best-expanded-dialog #best-tables .best-table-wrap:first-child { margin-top: 0; }
 .best-expanded-dialog #best-tables .best-table thead th { top: 0; }
 @media (max-width: 700px) {
-  .best-expanded-dialog { --best-event-width: 60px; --best-time-width: 72px; }
+  .best-expanded-dialog { --best-event-width: 52px; --best-time-width: 60px; }
 }
