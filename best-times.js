@@ -17,7 +17,6 @@ const schoolCutOrder = ["kingco", "wildcard", "district", "state"];
 let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
-let currentResults = [];
 let currentSwimmer = null;
 let currentStandards = null;
 
@@ -238,7 +237,6 @@ async function showProfile(id) {
 function showResults(matches, truncated = false) {
   profile.hidden = true;
   results.replaceChildren();
-  currentResults = matches;
   for (const [id, name, team, sex] of matches) {
     const button = document.createElement("button");
     button.type = "button";
@@ -280,11 +278,6 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-document.querySelector("#best-back").addEventListener("click", () => {
-  showResults(currentResults);
-  history.replaceState(null, "", location.pathname);
-});
-
 schoolClass.addEventListener("change", renderTables);
 
 const initial = new URLSearchParams(location.search).get("swimmer");
@@ -320,9 +313,8 @@ bestExpandButton.setAttribute("aria-haspopup", "dialog");
 bestExpandButton.setAttribute("aria-controls", bestViewDialog.id);
 const bestProfileActions = document.createElement("div");
 bestProfileActions.className = "best-profile-actions";
-const bestBackButton = document.querySelector("#best-back");
-bestBackButton.before(bestProfileActions);
-bestProfileActions.append(bestExpandButton, bestBackButton);
+profile.querySelector(".best-profile-header").append(bestProfileActions);
+bestProfileActions.append(bestExpandButton);
 let bestOwnsFullscreen = false;
 
 bestExpandButton.addEventListener("click", () => {
@@ -362,6 +354,3 @@ document.addEventListener("fullscreenchange", () => {
     if (bestViewDialog.open) bestViewDialog.close();
   }
 });
-bestBackButton.addEventListener("click", () => {
-  if (bestViewDialog.open) bestViewDialog.close();
-}, { capture: true });
