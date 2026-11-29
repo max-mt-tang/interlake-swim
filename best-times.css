@@ -88,7 +88,7 @@
 @media (max-width: 700px) {
   .best-page > .best-profile { padding: 12px; }
 }
-@media (orientation: landscape) and (max-height: 600px) and (max-width: 1400px) {
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 600px) and (max-width: 1400px) {
   #best-comparison, .best-compare-toggle { display: none; }
   html { scroll-padding-top: 16px; }
   .site-header { position: static; }
@@ -196,14 +196,14 @@ body.best-table-expanded { overflow: hidden; }
 }
 
 /* Keep the profile action in the tile corner on portrait phones. */
-@media (max-width: 700px) and (orientation: portrait) {
+@media (max-width: 559px) {
   .best-page > .best-profile .best-profile-header { position: relative; }
   .best-page > .best-profile .best-profile-header > div:first-child { width: 100%; min-width: 0; }
   .best-page > .best-profile .best-profile-actions { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
   .best-page > .best-profile .best-profile-header .eyebrow,
   .best-page > .best-profile .best-profile-header h2 { padding-inline-end: 104px; overflow-wrap: anywhere; }
 }
-@media (max-width: 700px) and (orientation: portrait) {
+@media (max-width: 559px) {
   .best-page > .best-profile .best-profile-actions { position:static; margin-top:8px; }
   .best-page > .best-profile .best-expand { position:absolute; inset-block-start:0; inset-inline-end:0; }
 }
