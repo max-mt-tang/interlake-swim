@@ -11,8 +11,9 @@ const tables = document.querySelector("#best-tables");
 const schoolClass = document.querySelector("#school-class");
 const schoolCutNote = document.querySelector("#school-cut-note");
 const teamRulesBody = document.querySelector("#best-team-rules-body");
-const strokeNames = { 1: "Freestyle", 2: "Backstroke", 3: "Breaststroke", 4: "Butterfly", 5: "Individual medley" };
+const strokeNames = { 1: "FR", 2: "BK", 3: "BR", 4: "FL", 5: "IM" };
 const courseNames = { Y: "Short course yards", S: "Short course meters", L: "Long course meters" };
+const schoolCutOrder = ["kingco", "district", "wildcard", "state"];
 let dbPromise;
 let standardsPromise;
 const shardCache = new Map();
@@ -70,7 +71,10 @@ async function standards() {
 }
 
 function visibleStandards(data) {
-  return (data?.catalog || []).filter((item) => !item.schoolClass || item.schoolClass === schoolClass.value);
+  const catalog = data?.catalog || [];
+  const school = catalog.filter((item) => item.schoolClass === schoolClass.value);
+  school.sort((a, b) => schoolCutOrder.indexOf(a.id.split("-").at(-1)) - schoolCutOrder.indexOf(b.id.split("-").at(-1)));
+  return [...school, ...catalog.filter((item) => !item.schoolClass)];
 }
 
 function renderTable(course, entries, data) {
@@ -132,8 +136,8 @@ function renderTables() {
   const teamRules = currentStandards?.schoolExtras?.[schoolClass.value]?.[profile.dataset.sex] || {};
   for (const event of ["200 Medley Relay", "Diving", "200 Free Relay", "400 Free Relay"]) {
     const row = document.createElement("tr");
-    cell(row, "td", event);
-    for (const kind of ["state", "district", "wildcard", "kingco"]) {
+    cell(row, "td", event.replace("Free Relay", "FR relay").replace("Medley Relay", "medley relay"));
+    for (const kind of schoolCutOrder) {
       const value = teamRules[event]?.[kind];
       cell(row, "td", typeof value === "number" ? formattedTime(value) : value || "—");
     }
