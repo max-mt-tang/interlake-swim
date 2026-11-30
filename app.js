@@ -518,13 +518,15 @@ function setNavigation(open) {
   $('.site-header').classList.toggle('nav-open', open);
   $('#nav-toggle').setAttribute('aria-expanded', String(open));
   $('#nav-toggle').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  $('#nav-toggle').replaceChildren(icon(open ? 'x' : 'menu'));
 }
 
-$('#nav-toggle').addEventListener('click', () => setNavigation($('#nav-toggle').getAttribute('aria-expanded') !== 'true'));
+$('#nav-toggle').addEventListener('click', event => {
+  event.stopPropagation();
+  setNavigation($('#nav-toggle').getAttribute('aria-expanded') !== 'true');
+});
 $('#main-nav').addEventListener('click', event => { if (event.target.closest('a')) setNavigation(false); });
 document.addEventListener('click', event => {
-  if (!event.target.closest('.site-header')) setNavigation(false);
+  if (!event.composedPath().includes($('.site-header'))) setNavigation(false);
 });
 // Reset the menu when rotating the phone or crossing the desktop breakpoint.
 for (const query of ['(max-width: 900px)', '(orientation: landscape) and (max-height: 600px) and (max-width: 1100px)']) {

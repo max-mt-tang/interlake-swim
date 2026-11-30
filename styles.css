@@ -57,6 +57,9 @@ img { display: block; max-width: 100%; }
 #main-nav a:hover, #main-nav a.active { color: var(--navy); }
 #main-nav a.active { box-shadow: 0 2px 0 var(--navy); }
 .nav-toggle { display: none !important; }
+.nav-toggle .icon { pointer-events: none; }
+.nav-toggle .close-icon, .nav-toggle[aria-expanded="true"] .menu-icon { display: none; }
+.nav-toggle[aria-expanded="true"] .close-icon { display: inline-block; }
 .page-shell > section { margin-top: 80px; }
 .page-shell > .coach-section { margin-top: 32px; }
 .page-shell > .overview-section { margin-top: 48px; }
