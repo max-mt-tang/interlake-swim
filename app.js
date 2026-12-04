@@ -7,6 +7,7 @@ let calendarMonth = Math.max(0, CAL_MONTHS.indexOf(today().slice(0, 7)));
 let calendarView = mobileCalendar.matches ? 'agenda' : 'month';
 let viewChosen = false;
 let events = [];
+let announcementSignups = [];
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -189,6 +190,15 @@ async function load(url, required, fallback, allowUndated = false) {
 }
 
 function renderPosts(rows) {
+  announcementSignups = rows.filter(row => row.category === 'Meet reminder' && safe(row.link)).flatMap(row => {
+    const content = `${row.title} ${row.body}`.toLowerCase();
+    const meet = events.find(event => {
+      if (!['Dual meet', 'Home meet', 'WA State'].includes(event.type)) return false;
+      const opponent = event.title.replace(/^Interlake\s+(?:vs\.?|at)\s+/i, '').toLowerCase();
+      return event.reminder_title === row.title || (opponent.length > 2 && content.includes(opponent));
+    });
+    return meet ? [{ ...meet, link: row.link }] : [];
+  });
   const target = $('#posts');
   target.replaceChildren();
   const results = $('#result-posts');
@@ -220,7 +230,10 @@ function renderPosts(rows) {
       manage.href = 'admin.html?post=' + encodeURIComponent(row.id);
       meta.append(manage);
     }
-    const more = link(row.link, row.link_label || 'Read more');
+    const reminderMeet = row.category === 'Meet reminder'
+      ? events.find(event => event.reminder_title === row.title) : null;
+    const more = link(row.link || reminderMeet?.link,
+      row.link_label || (reminderMeet ? `${reminderMeet.title.replace(/^Interlake vs\. /, '')} meet sign-up · ${date(reminderMeet.date, { month: 'short', day: 'numeric' })}, ${time(reminderMeet.time)} · ${reminderMeet.location}` : 'Read more'));
     if (more) post.append(more);
     (row.category === 'Meet results' ? results : target).append(post);
   }
@@ -229,6 +242,33 @@ function renderPosts(rows) {
   try { sharedPost = decodeURIComponent(sharedPost); } catch { /* Keep the original fragment. */ }
   if (sharedPost.startsWith('update-')) {
     requestAnimationFrame(() => document.getElementById(sharedPost)?.scrollIntoView());
+  }
+}
+
+function renderTeamNotices() {
+  const now = Date.now();
+  const practice = SwimReminders.nextPractice(events, now);
+  const notice = $('#practice-notice');
+  notice.replaceChildren(icon('clock'));
+  if (practice) {
+    const label = el('span', practice.start > now ? 'Next swim' : 'Swim practice');
+    const when = el('time', `${date(practice.event.date, { weekday: 'short', month: 'short', day: 'numeric' })} · ${calendarTime(practice.event)} PT`);
+    when.dateTime = new Date(practice.start).toISOString();
+    notice.append(label, when, el('strong', SwimReminders.countdown(practice.start - now), 'practice-countdown'));
+  } else notice.append(el('span', 'Next swim practice: schedule to be announced'));
+  const signups = $('#meet-signup-notices');
+  // Keep focused signup anchors in place while the countdown updates.
+  const current = SwimReminders.meetSignups([...announcementSignups, ...events], now)
+    .filter((meet, index, all) => all.findIndex(other => other.date === meet.date && other.title === meet.title) === index);
+  const key = JSON.stringify(current.map(event => [event.link, event.title, event.date]));
+  if (signups.dataset.links !== key) {
+    signups.replaceChildren();
+    for (const meet of current) {
+      const name = meet.title.replace(/^Interlake\s+(?:vs\.?|at)\s+/i, '');
+      const signup = link(meet.link, `${name} sign-up · ${date(meet.date, { month: 'short', day: 'numeric' })}`, 'notice-signup');
+      if (signup) signups.append(signup);
+    }
+    signups.dataset.links = key;
   }
 }
 
@@ -572,13 +612,23 @@ async function loadUpdates() {
 }
 
 async function init() {
+  // Show local schedule reminders immediately, even if coach posts load slowly.
+  events = LOCAL_EVENTS;
+  renderTeamNotices();
+  const header = $('.site-header');
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--team-header-height', `${header.getBoundingClientRect().height}px`);
+  new ResizeObserver(updateHeaderHeight).observe(header);
+  updateHeaderHeight();
+  setInterval(renderTeamNotices, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderTeamNotices(); });
   const results = await Promise.allSettled([
     loadUpdates(),
     load(TEAM_CONFIG.scheduleCsvUrl, ['published', 'date', 'time', 'end_time', 'title', 'type', 'location', 'notes', 'link'], LOCAL_EVENTS, true)
   ]);
+  events = [...(results[1].status === 'fulfilled' ? results[1].value : LOCAL_EVENTS), ...PNS_MEETS.flatMap(clubMeetDates)].sort((a, b) => eventKey(a).localeCompare(eventKey(b)));
   if (results[0].status === 'fulfilled') renderPosts(results[0].value);
   else $('#posts').textContent = 'Updates could not load. Please refresh or contact the coach.';
-  events = [...(results[1].status === 'fulfilled' ? results[1].value : LOCAL_EVENTS), ...PNS_MEETS.flatMap(clubMeetDates)].sort((a, b) => eventKey(a).localeCompare(eventKey(b)));
+  renderTeamNotices();
   renderHome();
   renderCalendar();
   renderPendingEvents();
