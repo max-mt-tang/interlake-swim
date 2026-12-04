@@ -229,7 +229,9 @@ const LOCAL_EVENTS = [
     "title": "Interlake vs. Renton",
     "location": "Hazen Pool",
     "notes": "Thursday · 3:00–5:00 PM meet at Hazen Pool in Renton. No swim practice at Edgebrook that day.",
-    "link": ""
+    "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVUMVk2MjlVUkNLM01QUFBNRFVRS0ZWMlIwWi4u",
+    "reminder_title": "Sign-up for the Renton Meet",
+    "signup_deadline": "2026-12-04"
   },
   {
     "published": "TRUE",

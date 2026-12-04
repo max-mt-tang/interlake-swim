@@ -60,6 +60,20 @@ img { display: block; max-width: 100%; }
 .nav-toggle .icon { pointer-events: none; }
 .nav-toggle .close-icon, .nav-toggle[aria-expanded="true"] .menu-icon { display: none; }
 .nav-toggle[aria-expanded="true"] .close-icon { display: inline-block; }
+html:has(.team-notice-bar) { scroll-padding-top: calc(var(--team-header-height, 140px) + 12px); }
+.team-notice-bar { background: #e1f2fc; color: #143d5c; border-top: 1px solid #c8e3f3; }
+.team-notice-inner { width: min(100% - 64px, 1240px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 20px; padding-block: 3px; font-size: 12px; line-height: 1.4; }
+#practice-notice { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; margin: 0; padding-block: 4px; }
+#practice-notice .icon, .notice-signup .icon { width: 14px; height: 14px; }
+#practice-notice time, .practice-countdown { white-space: nowrap; }
+.practice-countdown { font-variant-numeric: tabular-nums; }
+#meet-signup-notices { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.notice-signup { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; color: #12577e; font-weight: 700; text-underline-offset: 3px; }
+.notice-signup:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .team-notice-inner { width: calc(100% - 32px); gap: 0 8px; }
+  #practice-notice { gap: 2px 6px; }
+}
 .page-shell > section { margin-top: 80px; }
 .page-shell > .coach-section { margin-top: 32px; }
 .page-shell > .overview-section { margin-top: 48px; }

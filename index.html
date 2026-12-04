@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="team-data.js" defer></script>
   <script src="rich-content.js" defer></script>
+  <script src="practice-reminders.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -29,6 +30,12 @@
         <a href="best-times.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"></use></svg>Best Times</a>
         <a href="admin.html" class="nav-post"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pencil"></use></svg>Coach to post</a>
       </nav>
+    </div>
+    <div class="team-notice-bar" aria-label="Practice and meet reminders">
+      <div class="team-notice-inner">
+        <p id="practice-notice">Next swim practice: checking schedule…</p>
+        <div id="meet-signup-notices" aria-label="Meet sign-ups"></div>
+      </div>
     </div>
   </header>
 
