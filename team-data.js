@@ -1,4 +1,12 @@
 // Published team information and optional public Google Sheets feeds.
+const LOCAL_MEET_RESULTS = [{
+  id: 'interlake-bellevue-2026-12-01', local: true, published: 'TRUE', date: '2026-12-01',
+  title: 'Interlake vs. Bellevue (12/1)', category: 'Meet results',
+  body: 'Final team score: Bellevue 114, Interlake 54. Individual Interlake swim times from this report are available in Best Times under Interlake dual meets.',
+  link: 'https://ihsswim.vercel.app/assets/results/interlake-vs-bellevue-2026-12-01.pdf',
+  link_label: 'View meet results PDF'
+}];
+
 const LOCAL_UPDATES = [
   {
     "published": "TRUE",
