@@ -1,0 +1,87 @@
+.relay-page { padding-block: 26px 50px; }
+.relay-intro h1 { font-size: clamp(30px, 5vw, 50px); margin: 0 0 8px; }
+.relay-intro .eyebrow { margin-bottom: 5px; }
+.relay-intro p:last-child { margin: 0 0 18px; max-width: 780px; color: var(--muted); }
+.relay-controls { padding: 16px; border: 1px solid var(--line); background: white; border-radius: 10px; }
+.relay-options { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
+.relay-switch { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.relay-switch input { width: 20px; height: 20px; accent-color: var(--blue); }
+.relay-switch strong, .relay-switch small { display: block; }
+.relay-switch small { color: var(--muted); font-size: 11px; }
+.relay-field, .creative-builder label, .relay-settings label { display: grid; gap: 5px; font-size: 12px; font-weight: 700; }
+.relay-controls select, .relay-controls input:not([type=checkbox]) { max-width: 100%; min-height: 40px; border: 1px solid #b9cbd5; border-radius: 6px; padding: 7px 10px; background: white; color: var(--navy); font: inherit; }
+.relay-controls button { min-height: 40px; }
+.relay-controls select:focus-visible, .relay-controls input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.relay-generate { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 14px; }
+.relay-generate .button { display: inline-flex; gap: 16px; }
+.relay-generate button:disabled { opacity: .5; cursor: wait; }
+.relay-assumptions { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 12px; }
+.relay-assumptions summary, .relay-method summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.relay-settings { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.relay-settings input { width: 120px; }
+.relay-assumptions h2 { font-size: 16px; margin: 15px 0 5px; }
+.club-matches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 20px; margin: 12px 0; }
+.club-match { display: grid; gap: 3px; }
+.club-match span { font-size: 11px; color: var(--muted); }
+.creative-builder { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 16px 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
+.creative-builder legend { padding-inline: 5px; font-size: 12px; font-weight: 700; }
+.creative-rules { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.creative-rules li { display: flex; align-items: center; gap: 8px; font-size: 12px; border: 1px solid #c9e0ed; background: #eef7fc; padding: 3px 8px 3px 10px; border-radius: 5px; }
+.creative-rules button { padding: 2px 6px; min-width: 32px; border: 0; color: var(--navy); background: transparent; font-size: 20px; cursor: pointer; }
+.relay-data-status { color: var(--muted); font-size: 12px; margin: 10px 0 5px; }
+.relay-confidence-note { font-size: 12px; margin: 5px 0 14px; color: var(--muted); }
+.relay-status { font-size: 14px; font-weight: 700; }
+.relay-status.error { color: #a12617; }
+.relay-results { display: grid; gap: 18px; }
+.relay-card { border: 1px solid var(--line); border-radius: 10px; background: white; overflow: hidden; }
+.relay-card-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 14px 16px 10px; background: #eff6fa; }
+.relay-card-header h2 { margin: 0; font-size: 21px; }
+.relay-total { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.relay-total strong { display: block; font-size: 25px; }
+.relay-total small { font-size: 11px; color: var(--muted); }
+.relay-cut { display: flex; flex-wrap: wrap; gap: 5px 16px; padding: 8px 16px; margin: 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.relay-cut .met { color: #08774c; font-weight: 750; }
+.relay-cut .unmet { color: #b43b2a; font-weight: 750; }
+.relay-legs { list-style: none; margin: 0; padding: 0; }
+.relay-leg { display: grid; grid-template-columns: 26px minmax(130px, .7fr) minmax(150px, 2fr) 90px; gap: 10px; padding: 12px 16px; align-items: start; }
+.relay-leg + .relay-leg { border-top: 1px solid var(--line); }
+.relay-leg-number { font-size: 12px; color: var(--muted); padding-top: 3px; }
+.relay-leg-person strong { display: block; font-size: 15px; }
+.relay-leg-person span { font-size: 12px; color: var(--muted); }
+.relay-leg-source { font-size: 12px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.relay-leg-source p { margin: 0 0 3px; }
+.relay-leg-source details { margin-top: 4px; }
+.relay-leg-source summary { cursor: pointer; color: var(--blue); }
+.relay-leg-source ul { margin: 6px 0; padding-left: 16px; }
+.relay-leg-time { text-align: right; font-variant-numeric: tabular-nums; }
+.relay-leg-time strong { display: block; font-size: 19px; }
+.relay-leg-time span { display: block; font-size: 11px; color: var(--muted); }
+.relay-leg-time span:first-of-type { white-space: nowrap; font-size: 10px; }
+.relay-method { margin-top: 22px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 12px; max-width: 1000px; color: var(--muted); }
+@media(min-width:1180px) {
+  .relay-results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .relay-card-header { padding-inline: 12px; }
+  .relay-card-header h2 { font-size: 18px; }
+  .relay-total strong { font-size: 23px; }
+  .relay-cut { min-height: 70px; padding-inline: 12px; }
+  .relay-leg { grid-template-columns: 18px 1fr 86px; gap: 4px; padding: 10px 12px; }
+  .relay-leg-source { grid-column: 2 / 4; grid-row: 2; font-size: 11px; }
+  .relay-leg-time { grid-column: 3; grid-row: 1; }
+}
+@media(max-width:700px) {
+  .relay-page { padding-top: 18px; }
+  .relay-controls { padding: 12px; }
+  .relay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .relay-switch small { font-size: 10px; }
+  .relay-options .relay-field { min-width: 0; }
+  .club-matches { grid-template-columns: 1fr; }
+  .creative-builder label { flex: 1 1 120px; min-width: 0; }
+  .creative-builder button { width: 100%; }
+  .relay-card-header { padding: 12px; }
+  .relay-card-header h2 { font-size: 18px; }
+  .relay-leg { grid-template-columns: 20px 1fr 90px; gap: 5px; padding: 10px 12px; }
+  .relay-leg-source { grid-column: 2 / 4; grid-row: 2; }
+  .relay-leg-time { grid-column: 3; grid-row: 1; }
+  .relay-cut { padding-inline: 12px; gap: 3px 10px; }
+}
+@media(orientation:landscape) and (max-height:500px) { .relay-page { padding-top: 12px; } .relay-intro h1 { font-size: 30px; } }

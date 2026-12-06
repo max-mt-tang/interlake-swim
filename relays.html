@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Relays · Interlake Swim &amp; Dive</title>
+  <meta name="description" content="Plan Interlake swim relays using recent club and school results, swimmer constraints, and high school time standards.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="relays.css">
+  <script src="relays.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to relay planner</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Interlake Swim and Dive home"><img src="assets/interlake-logo.svg" width="216" height="64" alt="Interlake High School Saints"><span class="brand-sport">SWIM <span class="brand-amp">&amp;</span> DIVE</span></a>
+    <button id="nav-toggle" class="icon-button nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><svg class="icon menu-icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg><svg class="icon close-icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+    <nav id="main-nav" aria-label="Main navigation"><a href="index.html#calendar">Calendar</a><a href="index.html#meets">Meets</a><a href="relays.html" class="active" aria-current="page">Relays</a><a href="index.html#results">Results</a><a href="index.html#postseason">Postseason</a><a href="best-times.html">Best Times</a><a href="admin.html">Coach to post</a></nav>
+  </div></header>
+  <main id="main" class="page-shell relay-page">
+    <div class="relay-intro"><p class="eyebrow">INTERLAKE SWIMMING · SHORT COURSE YARDS</p><h1>Relays</h1><p>Build the fastest combined 200 FR, 200 medley, and 400 FR lineups from recent club and dual-meet swims.</p></div>
+    <form id="relay-form" class="relay-controls">
+      <div class="relay-options">
+        <label class="relay-switch"><input type="checkbox" id="meet-rules" checked><span><strong>Meet rules</strong><small>Maximum two relays per swimmer</small></span></label>
+        <label class="relay-switch"><input type="checkbox" id="creative-mode"><span><strong>Creative mode</strong><small>Lock swimmers or exclude assignments</small></span></label>
+        <label class="relay-field">Race date<input type="date" id="race-date" required></label>
+        <label class="relay-field">School classification<select id="relay-class"><option value="3A">3A · Interlake</option><option value="4A">4A</option><option value="1A/2A">1A/2A</option></select></label>
+      </div>
+      <div id="creative-controls" hidden>
+        <fieldset class="creative-builder"><legend>Add a creative rule</legend>
+          <label>Swimmer<select id="rule-swimmer"></select></label>
+          <label>Relay<select id="rule-relay"><option value="medley200">200 medley</option><option value="free200">200 FR</option><option value="free400">400 FR</option><option value="all">All relays</option></select></label>
+          <label>Assignment<select id="rule-action"></select></label>
+          <button class="button button-outline" type="button" id="add-rule">+ Add rule</button>
+        </fieldset>
+        <ul id="creative-rules" class="creative-rules" aria-label="Creative rules"></ul>
+      </div>
+      <details class="relay-assumptions"><summary>Prediction settings &amp; club matches</summary>
+        <div class="relay-settings">
+          <label>Recency half-life<select id="recency"><option value="45">45 days · strongest recent emphasis</option><option value="90" selected>90 days</option><option value="180">180 days</option></select></label>
+          <label>Flying-start gain (seconds)<input id="exchange-gain" type="number" min="0" max="1" step="0.05" value="0.30" required></label>
+          <label>Fallback 50 / 100 ratio<input id="sprint-ratio" type="number" min="0.40" max="0.55" step="0.01" value="0.46" required></label>
+        </div>
+      <p>The flying-start gain is an editable assumption for legs 2–4; lead-offs get no gain. Recorded flying-start splits are normalized before the target leg’s gain is applied, so the gain is not counted twice. Where both distances exist, a swimmer’s own recent 50/100 ratio replaces the fallback.</p>
+        <h2>Club matches</h2><p>Club profiles are linked by roster name. Kevin’s Pacific Dragons and Andrew’s PRO / Bayclub matches were confirmed by the site owner. Review other matches before relying on a lineup.</p>
+        <div id="club-matches" class="club-matches"></div>
+        <button id="reset-matches" class="text-button" type="button">Reset club matches to defaults</button>
+      </details>
+      <div class="relay-generate"><button id="generate-relays" class="button" type="submit" disabled>Generate best relays <span aria-hidden="true">↗</span></button><button id="reset-rules" class="text-button" type="button" hidden>Clear creative rules</button></div>
+    </form>
+    <p id="relay-data-status" class="relay-data-status" role="status">Loading swimmer results…</p>
+    <p class="relay-confidence-note"><strong>Predicted times.</strong> Confidence % scores supporting data quality, not the probability of hitting a split.</p>
+    <p id="relay-status" role="status" class="relay-status"></p>
+    <div id="relay-results" class="relay-results"></div>
+    <details class="relay-method"><summary>How lineups, splits, and confidence are calculated</summary>
+      <p>The optimizer minimizes the sum of all three predicted relay times, subject to one leg per swimmer in each relay, your creative rules, and the optional two-relay limit. Turning that limit off optimizes each relay without a shared participation cap. Individual-event entries, fatigue, attendance, exchanges, and meet eligibility are not modeled.</p>
+      <p>Predictions combine up to six recent SCY observations per source event. A swim’s weight halves every selected half-life; same-distance results get full weight and distance-based estimates get 35% weight. Results after the race date or more than two years old are excluded. Club history covers the published meets available in the snapshot, plus older dated PBs; it does not include every swim.</p>
+      <p>A 50 can be estimated from a same-stroke 100 using the displayed ratio. A 100 FR can also use 200 FR × 0.47, or 50 FR divided by the sprint ratio if no 100/200 exists. No stroke is inferred from an unrelated stroke or an unsplit IM. Meter swims are excluded. Published relay legs are differences of cumulative splits; flying-start legs are normalized by adding back the selected exchange gain before predicting another leg. Every split shows its highest-weight source and all contributing swims.</p>
+      <p>The evidence score starts at 88 for a direct result or 65 for a distance estimate. Older data and inconsistent performances reduce it; repeated observations increase it slightly. Scores range from 20% to 95%. This heuristic has not been calibrated against future relay performances.</p>
+      <p>State relay comparisons use the school’s published classification and sex. KingCo and District relay requirements in the supplied workbook are entry counts, not time cuts. An estimated time under a standard does not qualify a team; an official race and the meet’s entry rules apply.</p>
+      <p><a href="https://wiaa-dna4aga5arc0gyeb.westus2-01.azurewebsites.net/results/swim/26-27/Time%20Standards.pdf" target="_blank" rel="noopener noreferrer">Official 2026–27 WIAA standards ↗</a> · <a href="index.html#results">Dual-meet reports</a> · <a href="https://www.pns.org/page/fast-times" target="_blank" rel="noopener noreferrer">PNS published results ↗</a></p>
+    </details>
+  </main>
+</body>
+</html>
