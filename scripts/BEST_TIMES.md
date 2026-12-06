@@ -1,5 +1,39 @@
 # Best Times data refresh
 
+## Interlake dual meets
+
+Best Times defaults to **Interlake dual meets**. Its persistent, versioned JSON
+database is `data/interlake-dual-meets.json`; the original PDF reports are under
+`assets/results`. The PNS / club source remains available in the source selector,
+and old swimmer links continue to open the PNS profile.
+
+To add a reviewed three-column HY-TEK PDF (requires `pip install pymupdf`):
+
+```sh
+python3 scripts/import-dual-meet.py --pdf assets/results/interlake-vs-bellevue-2026-12-01.pdf \
+  --database data/interlake-dual-meets.json --meet-id interlake-bellevue-2026-12-01 \
+  --date 2026-12-01 --title 'Interlake vs. Bellevue (12/1)' \
+  --source-url assets/results/interlake-vs-bellevue-2026-12-01.pdf
+python3 -m unittest discover -s tests -p 'test_dual_meet_import.py'
+node --test tests/practice-reminders.test.js
+```
+
+Use a new meet ID for each new meet. Reimporting the same ID replaces that meet
+and recomputes all bests, preserving the date and PDF source of the fastest swim.
+Add its public result announcement to `LOCAL_MEET_RESULTS` in `team-data.js`.
+Review every imported final against the PDF before publishing. Individual
+exhibition finishes count; relay legs, DQ and no-shows do not. Names identify
+school athletes; resolve any same-name athlete manually before an import.
+These school bests are kept separate from club profiles to avoid uncertain
+identity matches. Grade labels are not treated as ages. Cut comparisons use
+the existing standards workbook; a numerical cut is not a determination of
+meet eligibility.
+
+Meet signup links have no automatic expiration. The latest supplied meet signup
+replaces the previous one in the reminder banner.
+
+## PNS / club results
+
 The public Best Times page reads small JSON shards from the existing Firebase
 Firestore project. The source is Pacific Northwest Swimming's published meet
 results ZIP files, not PaceClock. Only names, sex, latest team, age at the latest

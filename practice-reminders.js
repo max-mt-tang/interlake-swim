@@ -32,7 +32,7 @@ const SwimReminders = (() => {
     const days = Math.floor(minutes / 1440), hours = Math.floor(minutes % 1440 / 60);
     return 'In ' + [days && `${days}d`, hours && `${hours}h`, `${minutes % 60}m`].filter(Boolean).join(' ');
   }
-  function meetSignups(rows, now) {
+  function meetSignups(rows) {
     return rows.filter(row => {
       if (!['Dual meet', 'Home meet', 'WA State'].includes(row.type)) return false;
       try {
@@ -41,10 +41,9 @@ const SwimReminders = (() => {
         // Dual/home meet links are signup links; State links may be official details.
         if (row.type === 'WA State' && !/forms\.|signup|register/i.test(url.hostname + url.pathname)) return false;
       } catch { return false; }
-      const start = timestamp(row.date, row.time || '23:59');
-      const deadline = row.signup_deadline ? timestamp(row.signup_deadline, '23:59') + 60000 : start;
-      return Number.isFinite(start) && start > now && deadline > now;
-    }).sort((a, b) => timestamp(a.date, a.time || '23:59') - timestamp(b.date, b.time || '23:59'));
+      return Number.isFinite(timestamp(row.date, row.time || '23:59'));
+    // A signup stays visible until a replacement is supplied, even after the meet.
+    }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 1);
   }
   return { timestamp, nextPractice, countdown, meetSignups };
 })();

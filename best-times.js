@@ -10,6 +10,29 @@ const profileMeta = document.querySelector("#best-meta");
 const profileTeam = document.querySelector("#best-team");
 const tables = document.querySelector("#best-tables");
 const schoolClass = document.querySelector("#school-class");
+const sourceSelect = document.querySelector("#best-data-source");
+const sourceNote = document.querySelector("#best-data-note");
+const initialParams = new URLSearchParams(location.search);
+let dataSource = initialParams.get("source") === "pns" || (initialParams.has("swimmer") && !initialParams.has("source")) ? "pns" : "dual";
+sourceSelect.value = dataSource;
+let dualDataPromise;
+let searchSequence = 0;
+let profileSequence = 0;
+
+async function dualDatabase() {
+  if (!dualDataPromise) dualDataPromise = fetch("data/interlake-dual-meets.json").then(response => {
+    if (!response.ok) throw new Error("Interlake dual-meet results could not load.");
+    return response.json();
+  }).catch(error => { dualDataPromise = null; throw error; });
+  return dualDataPromise;
+}
+
+function updateSourceNote() {
+  sourceNote.textContent = dataSource === "dual"
+    ? "Dual-meet finals only · Green = cut met; red = time needed. Relay splits excluded."
+    : "PNS / club personal bests · Green = cut met; red = time needed.";
+}
+updateSourceNote();
 const teamRulesBody = document.querySelector("#best-team-rules-body");
 const comparison = document.querySelector("#best-comparison");
 const compareForm = document.querySelector("#compare-search-form");
@@ -89,6 +112,14 @@ function normalize(value) {
 
 async function findSwimmers(query) {
   const words = normalize(query).split(" ");
+  if (dataSource === "dual") {
+    const data = await dualDatabase();
+    return Object.entries(data.swimmers).filter(([, swimmer]) => {
+      const tokens = normalize(swimmer.name).split(" ");
+      return words.every(word => tokens.some(token => token.startsWith(word)));
+    }).map(([id, swimmer]) => [id, swimmer.name, swimmer.team, swimmer.sex])
+      .sort((a, b) => a[1].localeCompare(b[1]));
+  }
   const candidates = await shard("bestSearch", words[0].slice(0, 2)) || [];
   return candidates.filter(([, name]) => {
     const tokens = normalize(name).split(" ");
@@ -110,6 +141,9 @@ async function database() {
 }
 
 async function shard(collectionName, id) {
+  if (collectionName === "bestDetails" && dataSource === "dual") {
+    return (await dualDatabase()).swimmers;
+  }
   const key = `${collectionName}/${id}`;
   if (!shardCache.has(key)) {
     shardCache.set(key, (async () => {
@@ -172,11 +206,20 @@ function bestTimeCell(row, best) {
   const time = document.createElement("strong");
   time.className = "best-time-value";
   time.textContent = formattedTime(best.centiseconds);
+  if (best.meet) td.title = `${best.meet} · ${formattedDate(best.date)}`;
   const date = document.createElement("time");
   date.className = "best-swim-date";
   date.dateTime = best.date;
   date.textContent = compactDate(best.date);
-  td.append(time, date);
+  if (best.source) {
+    const report = document.createElement("a");
+    report.href = best.source;
+    report.target = "_blank";
+    report.rel = "noopener noreferrer";
+    report.title = `View ${best.meet} results, page ${best.page}`;
+    report.append(date);
+    td.append(time, report);
+  } else td.append(time, date);
   row.append(td);
   return td;
 }
@@ -243,7 +286,10 @@ function stackedCutCell(row, key, standard, data, swimmers) {
 }
 
 async function standards() {
-  if (!standardsPromise) standardsPromise = shard("bestStandards", "current").catch(() => null);
+  if (!standardsPromise) standardsPromise = fetch("data/best-standards.json").then(response => {
+    if (!response.ok) throw new Error("Standards unavailable");
+    return response.json();
+  }).catch(() => shard("bestStandards", "current")).catch(() => null);
   return standardsPromise;
 }
 
@@ -343,9 +389,11 @@ function renderTables() {
 }
 
 async function showProfile(id) {
+  const sequence = ++profileSequence;
   status.textContent = "Loading personal bests…";
   try {
     const [bucket, cuts] = await Promise.all([shard("bestDetails", id.slice(0, 2)), standards()]);
+    if (sequence !== profileSequence) return;
     const swimmer = bucket?.[id];
     if (!swimmer) throw new Error("This swimmer's results could not be found.");
     profile.dataset.sex = swimmer.sex;
@@ -357,7 +405,15 @@ async function showProfile(id) {
     }
     profileMeta.textContent = metadata.join(" · ");
     profileMeta.hidden = !metadata.length;
-    profileTeam.textContent = swimmer.team || "Pacific Northwest swimmer";
+    profileTeam.replaceChildren(document.createTextNode(swimmer.team || "Pacific Northwest swimmer"));
+    if (dataSource === "dual") {
+      const report = document.createElement("a");
+      report.href = 'index.html#results';
+      report.textContent = " · Meet reports ↗";
+      report.target = "_blank";
+      report.rel = "noopener noreferrer";
+      profileTeam.append(report);
+    }
     currentSwimmer = swimmer;
     currentSwimmerId = id;
     currentStandards = cuts;
@@ -373,9 +429,10 @@ async function showProfile(id) {
     results.hidden = true;
     profile.hidden = false;
     status.textContent = "";
-    history.replaceState(null, "", `?swimmer=${encodeURIComponent(id)}`);
+    history.replaceState(null, "", `?source=${dataSource}&swimmer=${encodeURIComponent(id)}`);
     profile.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
+    if (sequence !== profileSequence) return;
     status.textContent = error.message || "Results could not be loaded. Please try again.";
   }
 }
@@ -643,6 +700,8 @@ compareForm.addEventListener("submit", async (event) => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const sequence = ++searchSequence;
+  ++profileSequence;
   const query = normalize(input.value);
   if (query.length < 2 || !query.split(" ")[0]?.length) {
     status.textContent = "Enter at least two letters.";
@@ -653,17 +712,51 @@ form.addEventListener("submit", async (event) => {
   results.hidden = true;
   try {
     const matches = await findSwimmers(query);
+    if (sequence !== searchSequence) return;
     showResults(matches.slice(0, 80), matches.length > 80);
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", `?source=${dataSource}`);
   } catch {
+    if (sequence !== searchSequence) return;
     status.textContent = "Search is unavailable right now. Please try again later.";
   }
 });
 
 schoolClass.addEventListener("change", renderTables);
 
+async function showDualRoster() {
+  const sequence = ++searchSequence;
+  status.textContent = "Loading Interlake swimmers…";
+  try {
+    const matches = await findSwimmers(input.value);
+    if (sequence === searchSequence) showResults(matches);
+  } catch (error) {
+    if (sequence === searchSequence) status.textContent = error.message;
+  }
+}
+
+sourceSelect.addEventListener("change", () => {
+  dataSource = sourceSelect.value;
+  ++searchSequence;
+  ++profileSequence;
+  ++compareSearchSequence;
+  profile.hidden = true;
+  results.hidden = true;
+  currentSwimmer = null;
+  currentSwimmerId = null;
+  selectedComparison.clear();
+  comparisonColors.clear();
+  compareResults.replaceChildren();
+  compareResults.hidden = true;
+  updateSourceNote();
+  history.replaceState(null, "", `?source=${dataSource}`);
+  status.textContent = "Enter at least two letters to search.";
+  if (dataSource === "dual") showDualRoster();
+  else if (normalize(input.value).length >= 2) form.requestSubmit();
+});
+
 const initial = new URLSearchParams(location.search).get("swimmer");
 if (/^[a-f0-9]{24}$/.test(initial || "")) showProfile(initial);
+else if (dataSource === "dual") showDualRoster();
 
 // A modal also fills the window on browsers without native fullscreen support.
 const bestViewDialog = document.createElement("dialog");

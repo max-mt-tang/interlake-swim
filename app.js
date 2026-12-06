@@ -190,6 +190,7 @@ async function load(url, required, fallback, allowUndated = false) {
 }
 
 function renderPosts(rows) {
+  rows = [...rows, ...LOCAL_MEET_RESULTS.filter(result => !rows.some(row => row.id === result.id || row.title === result.title))];
   announcementSignups = rows.filter(row => row.category === 'Meet reminder' && safe(row.link)).flatMap(row => {
     const content = `${row.title} ${row.body}`.toLowerCase();
     const meet = events.find(event => {
@@ -225,7 +226,7 @@ function renderPosts(rows) {
     const body = el('div', null, 'body');
     SwimContent.render(body, row.body || '');
     post.append(meta, el('h3', row.title), body);
-    if (row.id) {
+    if (row.id && !row.local) {
       const manage = el('a', 'Edit / delete post →', 'post-manage');
       manage.href = 'admin.html?post=' + encodeURIComponent(row.id);
       meta.append(manage);
@@ -235,6 +236,11 @@ function renderPosts(rows) {
     const more = link(row.link || reminderMeet?.link,
       row.link_label || (reminderMeet ? `${reminderMeet.title.replace(/^Interlake vs\. /, '')} meet sign-up · ${date(reminderMeet.date, { month: 'short', day: 'numeric' })}, ${time(reminderMeet.time)} · ${reminderMeet.location}` : 'Read more'));
     if (more) post.append(more);
+    if (row.id === 'interlake-bellevue-2026-12-01') {
+      const bests = el('a', 'View Interlake dual-meet best times →', 'text-button');
+      bests.href = 'best-times.html?source=dual';
+      post.append(bests);
+    }
     (row.category === 'Meet results' ? results : target).append(post);
   }
   if (!results.children.length) results.append(el('p', 'Meet results and PDF reports will appear here after the coach publishes them.', 'empty'));
@@ -258,7 +264,7 @@ function renderTeamNotices() {
   } else notice.append(el('span', 'Next swim practice: schedule to be announced'));
   const signups = $('#meet-signup-notices');
   // Keep focused signup anchors in place while the countdown updates.
-  const current = SwimReminders.meetSignups([...announcementSignups, ...events], now)
+  const current = SwimReminders.meetSignups([...announcementSignups, ...events])
     .filter((meet, index, all) => all.findIndex(other => other.date === meet.date && other.title === meet.title) === index);
   const key = JSON.stringify(current.map(event => [event.link, event.title, event.date]));
   if (signups.dataset.links !== key) {
@@ -627,7 +633,10 @@ async function init() {
   ]);
   events = [...(results[1].status === 'fulfilled' ? results[1].value : LOCAL_EVENTS), ...PNS_MEETS.flatMap(clubMeetDates)].sort((a, b) => eventKey(a).localeCompare(eventKey(b)));
   if (results[0].status === 'fulfilled') renderPosts(results[0].value);
-  else $('#posts').textContent = 'Updates could not load. Please refresh or contact the coach.';
+  else {
+    renderPosts([]);
+    $('#posts').textContent = 'Updates could not load. Please refresh or contact the coach.';
+  }
   renderTeamNotices();
   renderHome();
   renderCalendar();
