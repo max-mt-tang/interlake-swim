@@ -1,0 +1,233 @@
+{
+  "meets": [
+    {
+      "id": "interlake-bellevue-2026-12-01",
+      "date": "2026-12-01",
+      "title": "Interlake vs. Bellevue (12/1)",
+      "pdf": "assets/results/interlake-vs-bellevue-2026-12-01.pdf",
+      "relays": [
+        {
+          "name": "200 Medley Relay",
+          "team": "A",
+          "page": 1,
+          "centiseconds": 10494,
+          "legs": [
+            {
+              "name": "Andrew Liang",
+              "event": "Y:50:2",
+              "centiseconds": 2693,
+              "cumulativeCentiseconds": 2693,
+              "flyingStart": false,
+              "relayLeg": true,
+              "leg": 1
+            },
+            {
+              "name": "Kevin Liu",
+              "event": "Y:50:3",
+              "centiseconds": 2824,
+              "cumulativeCentiseconds": 5517,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 2
+            },
+            {
+              "name": "Max Tang",
+              "event": "Y:50:4",
+              "centiseconds": 2470,
+              "cumulativeCentiseconds": 7987,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 3
+            },
+            {
+              "name": "Archer Shaw",
+              "event": "Y:50:1",
+              "centiseconds": 2507,
+              "cumulativeCentiseconds": 10494,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 4
+            }
+          ]
+        },
+        {
+          "name": "200 Medley Relay",
+          "team": "B",
+          "page": 1,
+          "centiseconds": 11907,
+          "legs": [
+            {
+              "name": "Hanjun Wang",
+              "event": "Y:50:2",
+              "centiseconds": 3510,
+              "cumulativeCentiseconds": 3510,
+              "flyingStart": false,
+              "relayLeg": true,
+              "leg": 1
+            },
+            {
+              "name": "Ray Tang",
+              "event": "Y:50:3",
+              "centiseconds": 3008,
+              "cumulativeCentiseconds": 6518,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 2
+            },
+            {
+              "name": "Elliot Lei",
+              "event": "Y:50:4",
+              "centiseconds": 2930,
+              "cumulativeCentiseconds": 9448,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 3
+            },
+            {
+              "name": "Adam Yang",
+              "event": "Y:50:1",
+              "centiseconds": 2459,
+              "cumulativeCentiseconds": 11907,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 4
+            }
+          ]
+        },
+        {
+          "name": "200 Free Relay",
+          "team": "A",
+          "page": 2,
+          "centiseconds": 9995,
+          "legs": [
+            {
+              "name": "Elliot Lei",
+              "event": "Y:50:1",
+              "centiseconds": 2478,
+              "cumulativeCentiseconds": 2478,
+              "flyingStart": false,
+              "relayLeg": true,
+              "leg": 1
+            },
+            {
+              "name": "Kevin Liu",
+              "event": "Y:50:1",
+              "centiseconds": 2467,
+              "cumulativeCentiseconds": 4945,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 2
+            },
+            {
+              "name": "Andrew Liang",
+              "event": "Y:50:1",
+              "centiseconds": 2521,
+              "cumulativeCentiseconds": 7466,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 3
+            },
+            {
+              "name": "Max Tang",
+              "event": "Y:50:1",
+              "centiseconds": 2529,
+              "cumulativeCentiseconds": 9995,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 4
+            }
+          ]
+        },
+        {
+          "name": "200 Free Relay",
+          "team": "B",
+          "page": 2,
+          "centiseconds": 10527,
+          "legs": [
+            {
+              "name": "Ray Tang",
+              "event": "Y:50:1",
+              "centiseconds": 2565,
+              "cumulativeCentiseconds": 2565,
+              "flyingStart": false,
+              "relayLeg": true,
+              "leg": 1
+            },
+            {
+              "name": "Hanjun Wang",
+              "event": "Y:50:1",
+              "centiseconds": 2653,
+              "cumulativeCentiseconds": 5218,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 2
+            },
+            {
+              "name": "Noah Bird",
+              "event": "Y:50:1",
+              "centiseconds": 2701,
+              "cumulativeCentiseconds": 7919,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 3
+            },
+            {
+              "name": "Thomas Mi",
+              "event": "Y:50:1",
+              "centiseconds": 2608,
+              "cumulativeCentiseconds": 10527,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 4
+            }
+          ]
+        },
+        {
+          "name": "400 Free Relay",
+          "team": "A",
+          "page": 2,
+          "centiseconds": 24231,
+          "legs": [
+            {
+              "name": "Archer Shaw",
+              "event": "Y:100:1",
+              "centiseconds": 5899,
+              "cumulativeCentiseconds": 5899,
+              "flyingStart": false,
+              "relayLeg": true,
+              "leg": 1
+            },
+            {
+              "name": "Noah Bird",
+              "event": "Y:100:1",
+              "centiseconds": 6193,
+              "cumulativeCentiseconds": 12092,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 2
+            },
+            {
+              "name": "Thomas Mi",
+              "event": "Y:100:1",
+              "centiseconds": 5664,
+              "cumulativeCentiseconds": 17756,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 3
+            },
+            {
+              "name": "Adam Yang",
+              "event": "Y:100:1",
+              "centiseconds": 6475,
+              "cumulativeCentiseconds": 24231,
+              "flyingStart": true,
+              "relayLeg": true,
+              "leg": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Interlake relay legs transcribed from the original HY-TEK report. Individual leg times are differences of published cumulative splits. These are relay splits, not individual PBs."
+}
