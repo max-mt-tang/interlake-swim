@@ -776,6 +776,9 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 .next-meet-card .home-actions .button { background: #f4c64e; color: #102b46; border-color: #f4c64e; border-radius: 2px; }
 .next-meet-card .home-actions .button:hover { background: #ffdc76; }
 .next-meet-card .home-actions .text-button { color: white; }
+.next-meet-card .meet-day-details { margin: 16px 0 0; padding: 14px 0 0 18px; border-top: 1px solid #496075; font-size: 13px; line-height: 1.55; color: #e1edf6; }
+.next-meet-card .meet-day-details li + li { margin-top: 7px; }
+.next-meet-card .meet-day-details strong { color: white; }
 .quick-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
 .practice-card { border: 0; border-radius: 3px; padding: 18px; }
 .practice-swim { background: #d9efff; border-top: 5px solid #127bb8; }
