@@ -236,7 +236,15 @@ const LOCAL_EVENTS = [
     "type": "Dual meet",
     "title": "Interlake vs. Renton",
     "location": "Hazen Pool",
-    "notes": "Thursday · 3:00–5:00 PM meet at Hazen Pool in Renton. No swim practice at Edgebrook that day.",
+    "notes": "Thursday · 3:00–5:00 PM meet at Hazen Pool in Renton. No swim practice at Edgebrook that day.\nEarly Dismissal: Leave class at 1:45 PM.\nBus Departure: The bus leaves Interlake promptly at 1:50 PM—be ready on time.\nTransportation: All athletes are required to ride the bus both to and from the competition.\nMandatory Practice: Attendance at practice the day before the meet is required in order to compete.",
+    "meet_day_details": [
+      ["Location", "Hazen Pool"],
+      ["Meet Start Time", "3:00 PM"],
+      ["Early Dismissal", "Leave class at 1:45 PM"],
+      ["Bus Departure", "The bus leaves Interlake promptly at 1:50 PM—be ready on time."],
+      ["Transportation", "All athletes are required to ride the bus both to and from the competition."],
+      ["Mandatory Practice", "Attendance at practice the day before the meet is required in order to compete."]
+    ],
     "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVUMVk2MjlVUkNLM01QUFBNRFVRS0ZWMlIwWi4u",
     "reminder_title": "Sign-up for the Renton Meet",
     "signup_deadline": "2026-12-04"

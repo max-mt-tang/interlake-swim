@@ -284,6 +284,9 @@ function renderHome() {
   const actions = $('#home-meet-actions');
   const arrival = $('#home-meet-arrival');
   const deadline = $('#home-meet-deadline');
+  const logistics = $('#home-meet-logistics');
+  logistics.replaceChildren();
+  logistics.hidden = true;
   actions.replaceChildren();
   arrival.replaceChildren();
   arrival.hidden = true;
@@ -309,6 +312,14 @@ function renderHome() {
     const signup = link(meet.link, meet.type === 'Dual meet' ? 'Meet sign-up' : 'Official details', 'button');
     if (signup) actions.append(signup);
     actions.append(action('Meet details', () => showCalendarEvent(meet)));
+    if (meet.meet_day_details?.length) {
+      for (const [label, value] of meet.meet_day_details) {
+        const item = el('li');
+        item.append(el('strong', label + ': '), document.createTextNode(value));
+        logistics.append(item);
+      }
+      logistics.hidden = false;
+    }
   } else {
     $('#home-meet-title').textContent = 'Awaiting the next meet';
     $('#home-meet-month').textContent = 'NEXT';
