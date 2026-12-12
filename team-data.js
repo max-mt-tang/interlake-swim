@@ -269,7 +269,7 @@ const LOCAL_EVENTS = [
     "title": "Interlake vs. Inglemoor",
     "location": "Juan Pool",
     "notes": "Wednesday · 3:00 PM.",
-    "link": ""
+    "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVURVpWQkdPNTBPTFBMVU1HRks3RUY2SkU0OS4u"
   },
   {
     "published": "TRUE",
