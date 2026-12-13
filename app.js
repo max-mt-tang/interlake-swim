@@ -659,7 +659,7 @@ async function init() {
   $('#status').textContent = failed
     ? 'The live schedule could not load. Confirm later changes with the coach.'
     : !TEAM_CONFIG.scheduleCsvUrl
-      ? 'Schedule updated Nov. 28, 2026 · All times Pacific · Confirm later changes with the coach.'
+      ? 'Schedule updated Dec. 13, 2026 · All times Pacific · Confirm later changes with the coach.'
       : 'Live schedule · All times Pacific · Refresh for the latest changes.';
   $('#editor').hidden = false;
   const editorLink = el('a', 'Sign in to post updates', 'text-button');

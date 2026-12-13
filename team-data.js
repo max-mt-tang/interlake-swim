@@ -262,24 +262,118 @@ const LOCAL_EVENTS = [
   },
   {
     "published": "TRUE",
+    "date": "2026-12-14",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Monday · 5:30–7:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2026-12-15",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Tuesday · 5:30–7:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
     "date": "2026-12-16",
     "time": "15:00",
-    "end_time": "",
+    "end_time": "17:00",
     "type": "Dual meet",
     "title": "Interlake vs. Inglemoor",
     "location": "Juan Pool",
-    "notes": "Wednesday · 3:00 PM.",
-    "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVURVpWQkdPNTBPTFBMVU1HRks3RUY2SkU0OS4u"
+    "notes": "Wednesday · 3:00–5:00 PM meet at Juanita Pool.\nBus departure: 1:50 PM.\nNo swim practice at Edgebrook that day.",
+    "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVURVpWQkdPNTBPTFBMVU1HRks3RUY2SkU0OS4u",
+    "meet_day_details": [
+      ["Bus Departure", "1:50 PM"]
+    ]
+  },
+  {
+    "published": "TRUE",
+    "date": "2026-12-17",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Thursday · 5:30–7:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2026-12-18",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Friday · 5:30–7:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2027-01-04",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Monday · 5:30–7:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2027-01-05",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Tuesday · 5:30–7:00 PM",
+    "link": ""
+  },
+  {
+    "published": "TRUE",
+    "date": "2027-01-06",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Wednesday · 5:30–7:00 PM",
+    "link": ""
   },
   {
     "published": "TRUE",
     "date": "2027-01-07",
     "time": "16:00",
-    "end_time": "",
+    "end_time": "18:00",
     "type": "Dual meet",
     "title": "Interlake vs. Liberty",
     "location": "Boehm Pool",
-    "notes": "Thursday · 4:00 PM.",
+    "notes": "Thursday · 4:00–6:00 PM meet at Boehm Pool.\nBus departure: 3:00 PM.\nNo swim practice at Edgebrook that day.",
+    "link": "",
+    "meet_day_details": [
+      ["Bus Departure", "3:00 PM"]
+    ]
+  },
+  {
+    "published": "TRUE",
+    "date": "2027-01-08",
+    "time": "17:30",
+    "end_time": "19:00",
+    "type": "Practice",
+    "title": "Swim practice",
+    "location": "Edgebrook",
+    "notes": "Friday · 5:30–7:00 PM",
     "link": ""
   },
   {
