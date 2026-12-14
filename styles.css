@@ -988,10 +988,13 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 
 .gallery-seek input { display:none; }
 @media (min-width: 901px) {
-  .gallery-seek { display:flex; align-items:center; gap:12px; background:rgba(4,23,39,.78); border-radius:24px; padding:3px 16px; color:white; }
+  .gallery-seek { display:flex; align-items:center; gap:12px; background:rgba(4,23,39,.16); border-radius:24px; padding:2px 12px; color:white; transition:background-color .18s ease; }
+  .gallery-seek:is(:hover,:focus-within) { background:rgba(4,23,39,.75); }
+  .gallery-seek:not(:hover):not(:focus-within) input { opacity:.38; }
+  .gallery-seek:not(:hover):not(:focus-within) :is(#photo-count,#viewer-count) { opacity:.8; text-shadow:0 1px 3px #041727; }
   .photo-hero .gallery-seek { position:absolute; z-index:3; top:16px; right:20px; }
   .photo-hero #photo-count, #viewer-count { position:static; font-size:14px; font-weight:600; color:white; white-space:nowrap; }
-  .gallery-seek input { display:block; width:clamp(240px,30vw,520px); height:34px; cursor:pointer; accent-color:#70d8ff; margin:0; }
+  .gallery-seek input { display:block; width:clamp(240px,30vw,520px); height:34px; cursor:pointer; accent-color:#70d8ff; margin:0; transition:opacity .18s ease; }
   .gallery-seek input:focus-visible { outline:2px solid white; outline-offset:2px; }
   .viewer-footer a { white-space:nowrap; }
 }
