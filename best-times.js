@@ -333,6 +333,24 @@ function stackedCutCell(row, key, standard, data, swimmers) {
   row.append(td);
 }
 
+const usaBand = document.querySelector("#usa-band");
+const usaLevels = ["A", "AA", "AAA"].map((shortName, level) => ({
+  shortName, level, name: `USA Swimming ${shortName} · 2024–2028`,
+  source: "https://www.usaswimming.org/docs/default-source/timesdocuments/time-standards/2025/2028-motivational-standards-age-group.pdf"
+}));
+let usaPromise;
+function usaStandards() {
+  return usaPromise ??= fetch("usa-motivational.json").then(response => {
+    if (!response.ok) throw new Error();
+    return response.json();
+  }).catch(() => { usaPromise = null; return null; });
+}
+
+function usaGroup(swimmer) {
+  const age = swimmer.ageAtMeet;
+  return usaBand.value || ageBand(age) || (Number.isInteger(age) && age <= 18 ? (age <= 16 ? "15-16" : "17-18") : null);
+}
+
 async function standards() {
   if (!standardsPromise) standardsPromise = fetch("data/best-standards.json").then(response => {
     if (!response.ok) throw new Error("Standards unavailable");
@@ -346,7 +364,7 @@ function visibleStandards(data, course) {
   const school = course === "Y" ? catalog.filter((item) => item.schoolClass === schoolClass.value) : [];
   school.sort((a, b) => schoolCutOrder.indexOf(a.id.split("-").at(-1)) - schoolCutOrder.indexOf(b.id.split("-").at(-1)));
   if (schoolOnly.checked && course === "Y") return school;
-  return [...school, ...catalog.filter((item) => !item.schoolClass)];
+  return [...school, ...(data?.usa ? usaLevels : []), ...catalog.filter((item) => !item.schoolClass)];
 }
 
 function ageBand(age) {
@@ -358,6 +376,10 @@ function ageBand(age) {
 }
 
 function standardCut(data, standard, key, swimmer = currentSwimmer) {
+  if (standard.level != null) {
+    const group = usaGroup(swimmer);
+    return data.usa[`${group}:${swimmer.sex}:${key}`]?.[standard.level];
+  }
   const prefix = standard.ageGrouped ? `${ageBand(swimmer?.ageAtMeet) || "unknown"}:` : "";
   return data?.cuts?.[standard.id]?.[`${prefix}${swimmer?.sex}:${key}`];
 }
@@ -385,7 +407,8 @@ function renderTable(course, entries, data) {
       link.href = item.source;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      const band = item.ageGrouped && !stacked ? ageBand(currentSwimmer?.ageAtMeet) : null;
+      const band = item.level != null ? (stacked ? usaBand.value : usaGroup(currentSwimmer))
+        : item.ageGrouped && !stacked ? ageBand(currentSwimmer?.ageAtMeet) : null;
       link.textContent = item.shortName + (band ? ` ${band === "10u" ? "10&U" : band}` : "") + " ↗";
       th.append(link);
     } else {
@@ -417,6 +440,12 @@ function renderTables() {
   if (!currentSwimmer) return;
   tables.replaceChildren();
   teamRulesBody.replaceChildren();
+  if (!schoolOnly.checked && currentStandards?.usa && [...selectedComparison.values()].some(s => !usaGroup(s))) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Choose a USA age group to see A, AA and AAA cuts for all swimmers. Ages 18 and under only.";
+    tables.append(note);
+  }
   const teamRules = currentStandards?.schoolExtras?.[schoolClass.value]?.[profile.dataset.sex] || {};
   for (const event of ["200 Medley Relay", "Diving", "200 Free Relay", "400 Free Relay"]) {
     const row = document.createElement("tr");
@@ -443,7 +472,7 @@ async function showProfile(id) {
   const sequence = ++profileSequence;
   status.textContent = "Loading personal bests…";
   try {
-    const [bucket, cuts] = await Promise.all([shard("bestDetails", id.slice(0, 2)), standards()]);
+    const [bucket, cuts, usa] = await Promise.all([shard("bestDetails", id.slice(0, 2)), standards(), usaStandards()]);
     if (sequence !== profileSequence) return;
     const swimmer = bucket?.[id];
     if (!swimmer) throw new Error("This swimmer's results could not be found.");
@@ -469,10 +498,13 @@ async function showProfile(id) {
       profileTeam.append(report);
     }
     schoolOnly.checked = false;
+    usaBand.disabled = false;
     schoolOnly.parentElement.hidden = !Object.keys(swimmer.bests).some(key => key.startsWith("Y:"));
     currentSwimmer = swimmer;
     currentSwimmerId = id;
-    currentStandards = cuts;
+    currentStandards = { ...cuts, usa };
+    usaBand.value = "";
+    usaBand.options[0].textContent = dataSource === "dual" ? "Select for all" : "Use swimmer ages";
     selectedComparison = new Map([[id, swimmer]]);
     comparisonColors = new Map([[id, 0]]);
     ++compareSearchSequence;
@@ -484,7 +516,7 @@ async function showProfile(id) {
     renderTables();
     results.hidden = true;
     profile.hidden = false;
-    status.textContent = "";
+    status.textContent = usa ? "" : "USA Swimming cuts unavailable. Reload to retry.";
     history.replaceState(null, "", `?source=${dataSource}&swimmer=${encodeURIComponent(id)}`);
     profile.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
@@ -823,7 +855,11 @@ roster.addEventListener("change", () => {
   if (roster.value) showProfile(roster.value);
 });
 
-schoolOnly.addEventListener("change", renderTables);
+usaBand.addEventListener("change", renderTables);
+schoolOnly.addEventListener("change", () => {
+  usaBand.disabled = schoolOnly.checked;
+  renderTables();
+});
 sources.addEventListener("click", event => {
   const next = event.target.dataset.source;
   if (!next || next === dataSource) return;

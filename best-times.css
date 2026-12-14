@@ -63,7 +63,7 @@
 .best-team-rules .best-table th:nth-child(2),.best-team-rules .best-table td:nth-child(2) { width:auto; }
 .best-team-rules p { color:var(--muted); font-size:13px; }
 .best-source { max-width:900px; margin-top:45px; color:var(--muted); font-size:13px; }
-@media(max-width:1200px) { .best-page.page-shell { --best-sticky-top:0px; } #best-tables .best-table-wrap { max-height:min(75vh, 760px); overflow:auto; } .best-table-yards { min-width:calc(884px + var(--best-event-width) + var(--best-time-width)); } .best-table-meters { min-width:calc(564px + var(--best-event-width) + var(--best-time-width)); } }
+@media(max-width:1450px) { .best-page.page-shell { --best-sticky-top:0px; } #best-tables .best-table-wrap { max-height:min(75vh, 760px); overflow:auto; } .best-table-yards { min-width:calc(1120px + var(--best-event-width) + var(--best-time-width)); } .best-table-meters { min-width:calc(800px + var(--best-event-width) + var(--best-time-width)); } }
 @media(max-width:700px) { .header-inner { min-height:76px; } .brand img { width:140px; height:auto; } .brand-sport { display:none; } .best-nav { gap:10px; font-size:12px; } .best-page.page-shell { --best-event-width: 52px; --best-time-width: 60px; width:calc(100% - 16px); padding-top:36px; } .best-profile { padding:12px; } .best-profile-header { flex-direction:column; } .best-table td:first-child { font-size:11px; } .best-table .best-time-value { font-size:12px; } }
 
 /* Keep search and results visible without a large title banner. */
@@ -126,8 +126,8 @@
 .best-table .best-swim-date { margin-top: 2px; font-size: 11px; }
 .best-table .cut-gap { margin-top: 1px; }
 @media (max-width: 1200px) {
-  .best-table-yards { min-width: calc(748px + var(--best-event-width) + var(--best-time-width)); }
-  .best-table-meters { min-width: calc(476px + var(--best-event-width) + var(--best-time-width)); }
+  .best-table-yards { min-width: calc(952px + var(--best-event-width) + var(--best-time-width)); }
+  .best-table-meters { min-width: calc(680px + var(--best-event-width) + var(--best-time-width)); }
 }
 @media (max-width: 700px) {
   .best-page.page-shell { --best-event-width: 52px; --best-time-width: 60px; }
