@@ -121,8 +121,6 @@
     alt: "State swim championships"
   })),
   { src: "assets/team/KQ1A9795.webp", link: "assets/team/KQ1A9795.webp", alt: "Renton meet · A swimmer dives toward the lane under the blue and yellow flags" },
-  { src: "assets/team/KQ1A9804.webp", link: "assets/team/KQ1A9804.webp", alt: "Renton meet · A swimmer launches from the starting block as teammates watch" },
-  { src: "assets/team/KQ1A9805.webp", link: "assets/team/KQ1A9805.webp", alt: "Renton meet · A swimmer stretches forward above the water at the start of a race" },
   { src: "assets/team/KQ1A9807.webp", link: "assets/team/KQ1A9807.webp", alt: "Renton meet · Swimmers line up behind the starting blocks" },
   { src: "assets/team/KQ1A9814.webp", link: "assets/team/KQ1A9814.webp", alt: "Renton meet · A freestyle swimmer takes a breath between strokes" },
   { src: "assets/team/KQ1A9823.webp", link: "assets/team/KQ1A9823.webp", alt: "Renton meet · Swimmers dive from adjacent blocks" },
