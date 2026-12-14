@@ -118,20 +118,20 @@ function normalize(value) {
 }
 
 async function findSwimmers(query) {
-  const words = normalize(query).split(" ");
-  if (dataSource === "dual") {
-    const data = await dualDatabase();
-    return Object.entries(data.swimmers).filter(([, swimmer]) => {
-      const tokens = normalize(swimmer.name).split(" ");
-      return words.every(word => tokens.some(token => token.startsWith(word)));
-    }).map(([id, swimmer]) => [id, swimmer.name, swimmer.team, swimmer.sex])
-      .sort((a, b) => a[1].localeCompare(b[1]));
-  }
-  const candidates = await shard("bestSearch", words[0].slice(0, 2)) || [];
-  return candidates.filter(([, name]) => {
-    const tokens = normalize(name).split(" ");
-    return words.every((word) => tokens.some((token) => token.startsWith(word)));
-  }).sort((a, b) => a[1].localeCompare(b[1]));
+  const [nameQuery, teamQuery] = normalize(query).split(" from ", 2);
+  const words = nameQuery.split(" ");
+  const teamWords = teamQuery?.split(" ") || [];
+  const matches = (value, terms) => {
+    const tokens = normalize(value || "").split(" ");
+    return terms.every(term => tokens.some(token => token.startsWith(term)));
+  };
+  const candidates = dataSource === "dual"
+    ? Object.entries((await dualDatabase()).swimmers).map(([id, swimmer]) =>
+        [id, swimmer.name, swimmer.team, swimmer.sex])
+    : await shard("bestSearch", words[0].slice(0, 2)) || [];
+  return candidates.filter(([, name, team]) =>
+    matches(name, words) && matches(team, teamWords)
+  ).sort((a, b) => a[1].localeCompare(b[1]));
 }
 
 async function database() {
