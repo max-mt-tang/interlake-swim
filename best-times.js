@@ -150,7 +150,7 @@ async function database() {
 // Merge published meets since the November Firestore import by stable swimmer ID.
 let recentPromise;
 function recentResults() {
-  return recentPromise ??= fetch("pns-dec-2026.json").then(response => {
+  return recentPromise ??= fetch("pns-dec-2026.json?v=1213mm").then(response => {
     if (!response.ok) throw new Error("Recent club results unavailable");
     return response.json();
   }).catch(error => {
@@ -254,11 +254,11 @@ function bestTimeCell(row, best) {
   const time = document.createElement("strong");
   time.className = "best-time-value";
   time.textContent = formattedTime(best.centiseconds);
-  if (best.meet) td.title = `${best.meet} · ${formattedDate(best.date)}`;
+  if (best.meet) td.title = `${best.meet} · ${best.meetDates || formattedDate(best.date)}`;
   const date = document.createElement("time");
   date.className = "best-swim-date";
-  date.dateTime = best.date;
-  date.textContent = compactDate(best.date);
+  if (best.date) date.dateTime = best.date;
+  date.textContent = best.provisional ? "12/10–13*" : compactDate(best.date);
   if (best.source) {
     const report = document.createElement("a");
     report.href = best.source;
@@ -286,13 +286,13 @@ function stackedBestCell(row, key, swimmers) {
     const time = document.createElement("strong");
     time.className = "best-time-value";
     time.textContent = best ? formattedTime(best.centiseconds) : "—";
-    segment.setAttribute("aria-label", `${swimmer.name}: ${best ? `${formattedTime(best.centiseconds)} on ${formattedDate(best.date)}` : "no recorded time"}`);
+    segment.setAttribute("aria-label", `${swimmer.name}: ${best ? `${formattedTime(best.centiseconds)} on ${best.meetDates || formattedDate(best.date)}` : "no recorded time"}`);
     segment.append(label, time);
     if (best) {
       const date = document.createElement("time");
       date.className = "best-swim-date";
-      date.dateTime = best.date;
-      date.textContent = compactDate(best.date);
+      if (best.date) date.dateTime = best.date;
+      date.textContent = best.provisional ? "12/10–13*" : compactDate(best.date);
       segment.append(date);
     }
     td.append(segment);
@@ -453,6 +453,9 @@ async function showProfile(id) {
     if (swimmer.sex === "M" || swimmer.sex === "F") metadata.push(swimmer.sex === "M" ? "Male" : "Female");
     if (Number.isInteger(swimmer.ageAtMeet) && /^\d{4}-\d{2}-\d{2}$/.test(swimmer.ageAtMeetDate || "")) {
       metadata.push(`Age ${swimmer.ageAtMeet} at last recorded meet (${formattedDate(swimmer.ageAtMeetDate)})`);
+    }
+    if (Object.values(swimmer.bests).some(best => best.provisional)) {
+      metadata.push("* Provisional Meet Mobile times · Dec 10–13, 2026 (meet dates)");
     }
     profileMeta.textContent = metadata.join(" · ");
     profileMeta.hidden = !metadata.length;
