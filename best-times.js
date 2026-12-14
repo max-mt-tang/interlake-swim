@@ -37,7 +37,7 @@ function updateSourceNote() {
   form.hidden = dataSource === "dual";
   sourceNote.textContent = dataSource === "dual"
     ? "Dual-meet finals only · Green = cut met; red = time needed. Relay splits excluded."
-    : "PNS / club personal bests · Green = cut met; red = time needed.";
+    : "PNS results through Dec. 6 · Green = cut met; red = time needed.";
 }
 updateSourceNote();
 const teamRulesBody = document.querySelector("#best-team-rules-body");
@@ -147,6 +147,42 @@ async function database() {
   return dbPromise;
 }
 
+// Merge published meets since the November Firestore import by stable swimmer ID.
+let recentPromise;
+function recentResults() {
+  return recentPromise ??= fetch("pns-dec-2026.json").then(response => {
+    if (!response.ok) throw new Error("Recent club results unavailable");
+    return response.json();
+  }).catch(error => {
+    recentPromise = null;
+    throw error;
+  });
+}
+
+function withRecentResults(collection, prefix, previous, recent) {
+  if (collection === "bestSearch") {
+    const rows = new Map((previous || []).map(row => [row[0], row]));
+    for (const [id, swimmer] of Object.entries(recent)) {
+      if (normalize(swimmer.name).split(" ").some(word => word.startsWith(prefix))) {
+        rows.set(id, [id, swimmer.name, swimmer.team, swimmer.sex]);
+      }
+    }
+    return [...rows.values()];
+  }
+  const profiles = { ...previous };
+  for (const [id, swimmer] of Object.entries(recent)) {
+    if (!id.startsWith(prefix)) continue;
+    const old = profiles[id];
+    const bests = { ...old?.bests };
+    for (const [event, swim] of Object.entries(swimmer.bests)) {
+      if (!bests[event] || swim.centiseconds < bests[event].centiseconds) bests[event] = swim;
+    }
+    profiles[id] = old?.ageAtMeetDate > swimmer.ageAtMeetDate
+      ? { ...swimmer, ...old, bests } : { ...old, ...swimmer, bests };
+  }
+  return profiles;
+}
+
 async function shard(collectionName, id) {
   if (collectionName === "bestDetails" && dataSource === "dual") {
     return (await dualDatabase()).swimmers;
@@ -156,8 +192,13 @@ async function shard(collectionName, id) {
     shardCache.set(key, (async () => {
       const { db, firestore } = await database();
       const snapshot = await firestore.getDoc(firestore.doc(db, collectionName, id));
-      return snapshot.exists() ? JSON.parse(snapshot.data().payload) : null;
-    })());
+      const previous = snapshot.exists() ? JSON.parse(snapshot.data().payload) : null;
+      if (collectionName === "bestStandards") return previous;
+      return withRecentResults(collectionName, id, previous, await recentResults());
+    })().catch(error => {
+      shardCache.delete(key);
+      throw error;
+    }));
   }
   return shardCache.get(key);
 }
