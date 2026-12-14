@@ -6,6 +6,11 @@
     "alt": "Swimmers gathering beside balloons and a photo display"
   },
   {
+    src: "assets/team/KQ1A9784.webp",
+    link: "assets/team/KQ1A9784.webp",
+    alt: "Interlake swimmers gather at the pool wall during the Renton meet at Hazen Pool"
+  },
+  {
     "src": "assets/team/swim-02.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipNJdlI5hsPis5-Lhjbqwi7c-uvpet0YYUUuSdpq?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers and coaches beside the pool"
