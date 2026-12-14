@@ -985,3 +985,13 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
   #main-nav a { min-height: 44px; padding: 8px 12px; border-radius: 5px; font-size: 13px; }
   #main-nav a.active { box-shadow: none; background: #eef4f7; }
 }
+
+.gallery-seek input { display:none; }
+@media (min-width: 901px) {
+  .gallery-seek { display:flex; align-items:center; gap:12px; background:rgba(4,23,39,.78); border-radius:24px; padding:3px 16px; color:white; }
+  .photo-hero .gallery-seek { position:absolute; z-index:3; top:16px; right:20px; }
+  .photo-hero #photo-count, #viewer-count { position:static; font-size:14px; font-weight:600; color:white; white-space:nowrap; }
+  .gallery-seek input { display:block; width:clamp(240px,30vw,520px); height:34px; cursor:pointer; accent-color:#70d8ff; margin:0; }
+  .gallery-seek input:focus-visible { outline:2px solid white; outline-offset:2px; }
+  .viewer-footer a { white-space:nowrap; }
+}

@@ -168,8 +168,21 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const effects = ['zoom', 'slide-left', 'fireworks', 'reveal', 'slide-up', 'explosion', 'zoom-out', 'slide-right', 'confetti', 'reveal-up', 'slide-down'];
   let index = 0, viewerIndex = 0, paused = reduced.matches, timer, busy = false, visible = false;
+  let transition = 0;
+  const seek = document.getElementById('photo-seek');
+  const viewerSeek = document.getElementById('viewer-seek');
+  function syncSlider(slider, position) {
+    slider.value = position + 1;
+    slider.setAttribute('aria-valuetext', `Photo ${position + 1} of ${photos.length}`);
+  }
+  for (const slider of [seek, viewerSeek]) {
+    slider.max = photos.length;
+    syncSlider(slider, 0);
+  }
   function showViewerPhoto(next) {
+
     viewerIndex = (next + photos.length) % photos.length;
+    syncSlider(viewerSeek, viewerIndex);
     const photo = photos[viewerIndex];
     viewerImage.src = photo.src;
     viewerImage.alt = photo.alt;
@@ -197,28 +210,43 @@
   async function show(next) {
     if (busy) return;
     busy = true;
+    const request = ++transition;
     next = (next + photos.length) % photos.length;
     const photo = photos[next];
     back.className = `effect-${effects[next % effects.length]}`;
     back.src = photo.src;
-    try { await back.decode(); } catch { busy = false; schedule(); return; }
+    try { await back.decode(); } catch { if (request === transition) { busy = false; schedule(); } return; }
+    if (request !== transition) return;
     back.getBoundingClientRect();
     if (!reduced.matches) effectsLayer.className = `photo-effects is-${effects[next % effects.length]}`;
     back.classList.add('is-transitioning');
     setTimeout(() => {
-      front.src = photo.src;
-      front.alt = photo.alt;
-      back.classList.remove('is-transitioning');
-      effectsLayer.className = 'photo-effects';
-      index = next;
-      link.href = photo.link;
-      link.setAttribute('aria-label', photo.link.startsWith('assets/') ? 'Open current photo' : 'Open current photo in Google Photos');
-      document.getElementById('photo-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
-      status.textContent = photo.alt;
-      busy = false;
-      schedule();
+      if (request === transition) displayPhoto(next);
     }, reduced.matches ? 0 : 1100);
   }
+  function displayPhoto(next) {
+    const photo = photos[next];
+    front.src = photo.src;
+    front.alt = photo.alt;
+    back.classList.remove('is-transitioning');
+    effectsLayer.className = 'photo-effects';
+    index = next;
+    syncSlider(seek, index);
+    link.href = photo.link;
+    link.setAttribute('aria-label', photo.link.startsWith('assets/') ? 'Open current photo' : 'Open current photo in Google Photos');
+    document.getElementById('photo-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
+    status.textContent = photo.alt;
+    busy = false;
+    schedule();
+  }
+  function jump(next) {
+    ++transition;
+    paused = true;
+    displayPhoto(next);
+  }
+  seek.addEventListener('input', () => jump(seek.valueAsNumber - 1));
+  viewerSeek.addEventListener('input', () => showViewerPhoto(viewerSeek.valueAsNumber - 1));
+  viewer.addEventListener('close', () => jump(viewerIndex));
   function manual(delta) { paused = true; schedule(); show(index + delta); }
   document.getElementById('photo-prev').addEventListener('click', () => manual(-1));
   document.getElementById('photo-next').addEventListener('click', () => manual(1));
@@ -228,6 +256,7 @@
   document.getElementById('viewer-prev').addEventListener('click', () => showViewerPhoto(viewerIndex - 1));
   document.getElementById('viewer-next').addEventListener('click', () => showViewerPhoto(viewerIndex + 1));
   viewer.addEventListener('keydown', event => {
+    if (event.target.matches('input[type=range]')) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       showViewerPhoto(viewerIndex + (event.key === 'ArrowLeft' ? -1 : 1));
@@ -235,6 +264,7 @@
   });
   toggle.addEventListener('click', () => { paused = !paused; schedule(); });
   root.addEventListener('keydown', event => {
+    if (event.target.matches('input[type=range]')) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault(); manual(event.key === 'ArrowLeft' ? -1 : 1);
     }
