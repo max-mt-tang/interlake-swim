@@ -10,6 +10,7 @@
     link: "assets/team/KQ1A9784.webp",
     alt: "Interlake swimmers gather at the pool wall during the Renton meet at Hazen Pool"
   },
+  { src: "assets/team/KQ1A9807.webp", link: "assets/team/KQ1A9807.webp", alt: "Renton meet · Swimmers line up behind the starting blocks" },
   {
     "src": "assets/team/swim-02.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipNJdlI5hsPis5-Lhjbqwi7c-uvpet0YYUUuSdpq?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -21,11 +22,13 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipOJjg8clLQJyrYl_FLFVy8mKisEOx3zedbtA6t7?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers preparing near the starting blocks"
   },
+  { src: "assets/team/KQ1A9814.webp", link: "assets/team/KQ1A9814.webp", alt: "Renton meet · A freestyle swimmer takes a breath between strokes" },
   {
     "src": "assets/team/swim-04.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipOJEm_wo5cVoOQSdstWLscI8jSaKHSFa0Jis2cr?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers diving from the starting blocks"
   },
+  { src: "assets/team/KQ1A9823.webp", link: "assets/team/KQ1A9823.webp", alt: "Renton meet · Swimmers dive from adjacent blocks" },
   {
     "src": "assets/team/swim-05.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipN84sjO_1WiPKIDnnuuadWw6dUL69HfcJdr_Tr9?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -42,6 +45,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipO-UZqxeXzByGblIDzuiT3QgXHkW7yfZrbFu6z-?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Two teammates smiling for a photo"
   },
+  { src: "assets/team/KQ1A9833.webp", link: "assets/team/KQ1A9833.webp", alt: "Renton meet · A swimmer in a navy cap and goggles on deck" },
   {
     "src": "assets/team/swim-08.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipMlUNTw7w8PukaDEOqPEdYM248KGU6MsloLrK8v?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -63,6 +67,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipNul0UArUp-QiZIdeGvzAlsEl3jsLW_Vxs1PExT?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers and supporters holding flowers at a team celebration"
   },
+  { src: "assets/team/KQ1A9839.webp", link: "assets/team/KQ1A9839.webp", alt: "Renton meet · Swimmers enter the water at the start of a heat" },
   {
     "src": "assets/team/swim-12.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipON7XoVzSRilS8T4TFUZJPWBduvsVxkZVf7JqO4?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
