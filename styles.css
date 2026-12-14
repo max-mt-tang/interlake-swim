@@ -1007,3 +1007,9 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 
 .cal-holiday img { display:block; width:min(38px,100%); height:auto; margin:2px auto 4px; }
 .agenda-holiday img { vertical-align:middle; margin-right:6px; }
+
+#parent-donations .button { margin: 16px 0 10px; }
+#parent-donations p + p { margin-top: 8px; }
+#parent-donations .donation-note { font-size: 13px; }
+.donation-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 32px; margin: 18px 0; padding: 18px 0; border-block: 1px solid var(--line); }
+.donation-info h3 { font-size: 17px; margin: 0 0 6px; }
