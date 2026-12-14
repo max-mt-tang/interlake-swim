@@ -1008,6 +1008,7 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 .cal-holiday img { display:block; width:min(38px,100%); height:auto; margin:2px auto 4px; }
 .agenda-holiday img { vertical-align:middle; margin-right:6px; }
 
+.donation-divider { border: 0; border-top: 1px solid var(--line); margin: 16px 0 0; }
 #parent-donations .button { margin: 16px 0 10px; }
 #parent-donations p + p { margin-top: 8px; }
 #parent-donations .donation-note { font-size: 13px; }
