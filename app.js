@@ -171,12 +171,24 @@ function sportBadge(event) {
   return badge;
 }
 
+function holidayLabel(title, className) {
+  const label = el('div', title, className);
+  if (title.includes('Winter break')) {
+    const icon = document.createElement('img');
+    icon.src = 'winter-pikachu.svg';
+    icon.alt = '';
+    icon.width = 38;
+    icon.height = 34;
+    label.prepend(icon);
+  }
+  return label;
+}
+
 function schoolDayOff(value) {
   const holiday = SCHOOL_BREAKS.find(item => value >= item.start && value <= item.end);
   if (!holiday) return null;
   if (value === '2027-02-15') return 'Presidents Day / Midwinter break';
-  if (value === '2027-01-01') return '🎅 New Year / Winter break';
-  if (holiday.title === 'Winter break') return '🎅 Winter break';
+  if (value === '2027-01-01') return 'New Year / Winter break';
   return holiday.title;
 }
 
@@ -389,7 +401,7 @@ function renderMonth(key, year, month, count) {
         const holiday = schoolDayOff(keyDate);
         if (holiday) {
           cell.classList.add('cal-no-school');
-          cell.append(el('div', holiday + ' · No school', 'cal-holiday'));
+          cell.append(holidayLabel(holiday + ' · No school', 'cal-holiday'));
         }
         for (const event of events.filter(item => item.date === keyDate)) {
           const button = el('button', null, 'cal-event ' + calendarClass(event));
@@ -428,7 +440,7 @@ function renderAgenda(key, count) {
     const holiday = holidayStarts.get(keyDate);
     if (holiday) {
       const end = holiday.end > key + '-' + count ? key + '-' + count : holiday.end;
-      items.append(el('div', schoolDayOff(keyDate) + ' · No school' + (end !== keyDate ? ' through ' + date(end, { weekday: 'short', month: 'short', day: 'numeric' }) : ''), 'agenda-holiday'));
+      items.append(holidayLabel(schoolDayOff(keyDate) + ' · No school' + (end !== keyDate ? ' through ' + date(end, { weekday: 'short', month: 'short', day: 'numeric' }) : ''), 'agenda-holiday'));
     }
     for (const event of monthlyEvents.filter(item => item.date === keyDate)) {
       const button = el('button', null, 'agenda-event ' + calendarClass(event));

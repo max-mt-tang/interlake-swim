@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90">
+<title>Pikachu in a Santa hat</title>
+<g stroke="#362539" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ffda38" d="M32 48Q7 39 3 9Q23 12 40 39M68 48Q92 37 97 9Q78 11 60 39"/>
+<path fill="#302539" d="M3 9Q5 20 10 27L19 16Q11 11 3 9M97 9Q95 20 90 27L81 16Q89 11 97 9"/>
+<path fill="#ffda38" d="M19 53Q20 26 50 27Q80 26 81 53C97 75 72 87 50 87S3 75 19 53Z"/>
+<g fill="#ef3835" stroke-width="1.6"><circle cx="24" cy="66" r="7"/><circle cx="76" cy="66" r="7"/></g>
+<g fill="#302539"><circle cx="34" cy="54" r="5"/><circle cx="66" cy="54" r="5"/><path d="M48 59h4l-2 1Z"/></g>
+<g fill="white" stroke="none"><circle cx="32" cy="52" r="2.4"/><circle cx="64" cy="52" r="2.4"/></g>
+<path fill="#fa8292" d="M43 66Q50 85 57 66Q53 67 50 64Q47 67 43 66Z" stroke-width="2"/>
+<path fill="none" d="M40 64Q45 69 50 64Q55 69 60 64" stroke-width="2"/>
+<path fill="#e52340" d="M23 36Q30 3 56 3Q75 3 82 24L65 17L76 36Z"/>
+<path fill="#fff" d="M21 32Q49 22 77 31Q86 36 78 44Q49 36 22 45Q14 41 21 32Z"/>
+<circle fill="#fff" cx="82" cy="23" r="8"/>
+</g></svg>

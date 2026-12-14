@@ -1004,3 +1004,6 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 .meet-table tr.meet-next { background:#e7f5ff; box-shadow:inset 4px 0 #086ba5; }
 .meet-next .meet-status { background:#075c91; color:white; }
 .meet-today .meet-status { background:#086953; color:white; }
+
+.cal-holiday img { display:block; width:min(38px,100%); height:auto; margin:2px auto 4px; }
+.agenda-holiday img { vertical-align:middle; margin-right:6px; }
