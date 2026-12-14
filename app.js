@@ -175,7 +175,8 @@ function schoolDayOff(value) {
   const holiday = SCHOOL_BREAKS.find(item => value >= item.start && value <= item.end);
   if (!holiday) return null;
   if (value === '2027-02-15') return 'Presidents Day / Midwinter break';
-  if (value === '2027-01-01') return 'New Year / Winter break';
+  if (value === '2027-01-01') return '🎅 New Year / Winter break';
+  if (holiday.title === 'Winter break') return '🎅 Winter break';
   return holiday.title;
 }
 
@@ -427,7 +428,7 @@ function renderAgenda(key, count) {
     const holiday = holidayStarts.get(keyDate);
     if (holiday) {
       const end = holiday.end > key + '-' + count ? key + '-' + count : holiday.end;
-      items.append(el('div', holiday.title + ' · No school' + (end !== keyDate ? ' through ' + date(end, { weekday: 'short', month: 'short', day: 'numeric' }) : ''), 'agenda-holiday'));
+      items.append(el('div', schoolDayOff(keyDate) + ' · No school' + (end !== keyDate ? ' through ' + date(end, { weekday: 'short', month: 'short', day: 'numeric' }) : ''), 'agenda-holiday'));
     }
     for (const event of monthlyEvents.filter(item => item.date === keyDate)) {
       const button = el('button', null, 'agenda-event ' + calendarClass(event));
