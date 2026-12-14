@@ -40,6 +40,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipMJclb6qXHPC_prqWFH4q9rTCdMw2H3jUcHq6LV?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Coach holding a clipboard beside the pool"
   },
+  { src: "assets/team/KQ1A9849.webp", link: "assets/team/KQ1A9849.webp", alt: "Renton meet · Swimmers dive into lanes marked by red and white floats" },
   {
     "src": "assets/team/swim-07.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipO-UZqxeXzByGblIDzuiT3QgXHkW7yfZrbFu6z-?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -51,6 +52,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipMlUNTw7w8PukaDEOqPEdYM248KGU6MsloLrK8v?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Two teammates posing together"
   },
+  { src: "assets/team/KQ1A9868.webp", link: "assets/team/KQ1A9868.webp", alt: "Renton meet · Two swimmers stretch out over the water at the start" },
   {
     "src": "assets/team/swim-09.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipNGS5dfr9_zELM5oeUrjTksVtffQW9VDVVXwQOl?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -78,6 +80,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipOK9taF7fcT6u-VuIF1H-30aOzVDkgFYiqYpWVH?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers and supporters posing beside a photo display"
   },
+  { src: "assets/team/KQ1A9910.webp", link: "assets/team/KQ1A9910.webp", alt: "Renton meet · A full heat launches from the blocks" },
   {
     "src": "assets/team/swim-14.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipOJHRn6yJadqHfArb59fXQgzs2JE2nNpU00VhuK?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
