@@ -520,14 +520,38 @@ function setCalendarView(view) {
   $('#view-agenda').setAttribute('aria-pressed', String(view === 'agenda'));
 }
 
+function meetStatuses(meets, now) {
+  let nextFound = false;
+  return meets.map(meet => {
+    if (!valid(meet.date)) return '';
+    if (meet.date < now.slice(0, 10)) return 'Past';
+    if (eventKey(meet) < now) {
+      if (!meet.end_time) return 'Today';
+      return now < eventKey({ date: meet.date, time: meet.end_time }) ? 'In progress' : 'Past';
+    }
+    if (nextFound) return '';
+    nextFound = true;
+    return 'Next meet';
+  });
+}
+
+let lastMeetStatuses;
 function renderMeets() {
   const target = $('#meet-rows');
   target.replaceChildren();
-  for (const event of events.filter(item => item.type === 'Dual meet' || item.type === 'Home meet')) {
+  const meets = events.filter(item => item.type === 'Dual meet' || item.type === 'Home meet');
+  const statuses = meetStatuses(meets, nowKey());
+  lastMeetStatuses = statuses.join('|');
+  for (const [i, event] of meets.entries()) {
     const isHome = event.type === 'Home meet';
     const row = el('tr', null, isHome ? 'home-meet' : '');
     const dateCell = el('td');
     dateCell.append(el('strong', date(event.date)));
+    const label = statuses[i];
+    if (label) {
+      row.classList.add(label === 'Past' ? 'meet-past' : label === 'Next meet' ? 'meet-next' : 'meet-today');
+      dateCell.append(el('span', label, 'meet-badge meet-status'));
+    }
     const timeCell = el('td', time(event.time), 'meet-start');
     const matchup = el('td', null, 'meet-matchup');
     matchup.append(el('strong', event.title.replace('Senior Night · ', '').replace(' @ ', ' vs. ')), el('span', isHome ? (event.senior_night === 'TRUE' ? 'HOME MEET · SENIOR NIGHT' : 'HOME MEET') : 'DUAL MEET', 'meet-badge ' + (isHome ? 'home-badge' : 'away-badge')));
@@ -654,6 +678,15 @@ async function init() {
   renderPendingEvents();
   renderBanquet();
   renderMeets();
+  function refreshMeetStatus() {
+    const meets = events.filter(item => item.type === 'Dual meet' || item.type === 'Home meet');
+    if (meetStatuses(meets, nowKey()).join('|') !== lastMeetStatuses) {
+      renderMeets();
+      renderHome();
+    }
+  }
+  setInterval(refreshMeetStatus, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshMeetStatus(); });
   renderPostseason();
   const failed = results[1].status === 'rejected';
   $('#status').textContent = failed

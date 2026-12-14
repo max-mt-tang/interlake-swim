@@ -998,3 +998,9 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
   .gallery-seek input:focus-visible { outline:2px solid white; outline-offset:2px; }
   .viewer-footer a { white-space:nowrap; }
 }
+
+.meet-table tr.meet-past { background:#f5f7f9; color:#536577; }
+.meet-table .meet-status { font-size:11px; font-weight:750; line-height:1.5; padding:2px 8px; border-radius:12px; background:#e3e9ef; color:#435466; }
+.meet-table tr.meet-next { background:#e7f5ff; box-shadow:inset 4px 0 #086ba5; }
+.meet-next .meet-status { background:#075c91; color:white; }
+.meet-today .meet-status { background:#086953; color:white; }
