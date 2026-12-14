@@ -129,9 +129,35 @@ async function findSwimmers(query) {
     ? Object.entries((await dualDatabase()).swimmers).map(([id, swimmer]) =>
         [id, swimmer.name, swimmer.team, swimmer.sex])
     : await shard("bestSearch", words[0].slice(0, 2)) || [];
-  return candidates.filter(([, name, team]) =>
+  const rows = candidates.filter(([, name, team]) =>
     matches(name, words) && matches(team, teamWords)
   ).sort((a, b) => a[1].localeCompare(b[1]));
+  if (dataSource === "dual") return rows;
+
+  const groups = new Map();
+  for (const row of rows) {
+    const [id, name, team, sex] = row;
+    const key = team && sex ? JSON.stringify([name, team, sex]) : id;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  // The main search displays 80 choices and uses the next one to signal more.
+  const choices = await Promise.all([...groups.values()].slice(0, 81).map(latestProfiles));
+  return choices.flat();
+}
+
+async function latestProfiles(rows) {
+  if (rows.length === 1) return rows;
+  const profiles = await Promise.all(rows.map(async ([id]) => {
+    const bucket = await shard("bestDetails", id.slice(0, 2)).catch(() => null);
+    return bucket?.[id];
+  }));
+  if (profiles.some(p => !p?.ageAtMeetDate || !Number.isInteger(p.ageAtMeet))) return rows;
+  // Preserve namesakes when their ages cannot describe the same swimmer.
+  const years = profiles.map(p => Number(p.ageAtMeetDate.slice(0, 4)) - p.ageAtMeet);
+  if (Math.max(...years) - Math.min(...years) > 1) return rows;
+  const latest = profiles.reduce((best, p) => p.ageAtMeetDate > best ? p.ageAtMeetDate : best, "");
+  return rows.filter((_, i) => profiles[i].ageAtMeetDate === latest);
 }
 
 async function database() {
