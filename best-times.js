@@ -760,6 +760,11 @@ function toggleComparison(open) {
 }
 
 let compareSearchSequence = 0;
+compareInput.addEventListener("input", () => {
+  ++compareSearchSequence;
+  compareResults.hidden = true;
+  compareStatus.textContent = "";
+});
 compareForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const query = normalize(compareInput.value);
@@ -775,34 +780,36 @@ compareForm.addEventListener("submit", async (event) => {
     const matches = (await findSwimmers(query)).filter(([id]) => !selectedComparison.has(id));
     if (sequence !== compareSearchSequence) return;
     compareResults.replaceChildren();
+    async function addMatch(id, name) {
+      const chosenSequence = ++compareSearchSequence;
+      compareStatus.textContent = `Adding ${name}…`;
+      try {
+        const swimmer = (await shard("bestDetails", id.slice(0, 2)))?.[id];
+        if (chosenSequence !== compareSearchSequence) return;
+        if (!swimmer) throw new Error("Swimmer results could not be loaded.");
+        if (selectedComparison.size >= swimmerPalette.length) {
+          compareStatus.textContent = "Remove a swimmer before adding another.";
+          return;
+        }
+        selectedComparison.set(id, swimmer);
+        const usedColors = new Set(comparisonColors.values());
+        const nextColor = swimmerPalette.findIndex((_, index) => !usedColors.has(index));
+        comparisonColors.set(id, nextColor < 0 ? 0 : nextColor);
+        compareInput.value = "";
+        compareResults.hidden = true;
+        compareStatus.textContent = "";
+        renderComparison();
+      } catch (error) {
+        compareStatus.textContent = error.message || "Could not add this swimmer.";
+      }
+    }
+    if (matches.length === 1) return addMatch(matches[0][0], matches[0][1]);
     for (const [id, name, team] of matches.slice(0, 12)) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "best-compare-result";
       button.textContent = `${name}${team ? ` · ${team}` : ""}`;
-      button.addEventListener("click", async () => {
-        const chosenSequence = ++compareSearchSequence;
-        compareStatus.textContent = `Adding ${name}…`;
-        try {
-          const swimmer = (await shard("bestDetails", id.slice(0, 2)))?.[id];
-          if (chosenSequence !== compareSearchSequence) return;
-          if (!swimmer) throw new Error("Swimmer results could not be loaded.");
-          if (selectedComparison.size >= swimmerPalette.length) {
-            compareStatus.textContent = "Remove a swimmer before adding another.";
-            return;
-          }
-          selectedComparison.set(id, swimmer);
-          const usedColors = new Set(comparisonColors.values());
-          const nextColor = swimmerPalette.findIndex((_, index) => !usedColors.has(index));
-          comparisonColors.set(id, nextColor < 0 ? 0 : nextColor);
-          compareInput.value = "";
-          compareResults.hidden = true;
-          compareStatus.textContent = "";
-          renderComparison();
-        } catch (error) {
-          compareStatus.textContent = error.message || "Could not add this swimmer.";
-        }
-      });
+      button.addEventListener("click", () => addMatch(id, name));
       compareResults.append(button);
     }
     compareResults.hidden = !matches.length;
@@ -843,6 +850,7 @@ form.addEventListener("submit", async (event) => {
   try {
     const matches = await findSwimmers(query);
     if (sequence !== searchSequence) return;
+    if (matches.length === 1) return showProfile(matches[0][0]);
     showResults(matches.slice(0, 80), matches.length > 80);
     history.replaceState(null, "", `?source=${dataSource}`);
   } catch {
