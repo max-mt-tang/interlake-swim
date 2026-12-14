@@ -36,8 +36,8 @@ function updateSourceNote() {
   roster.hidden = dataSource !== "dual";
   form.hidden = dataSource === "dual";
   sourceNote.textContent = dataSource === "dual"
-    ? "Dual-meet finals only · Green = cut met; red = time needed. Relay splits excluded."
-    : "PNS results through Dec. 6 · Green = cut met; red = time needed.";
+    ? "Imported Interlake dual-meet finals only. Relay splits excluded. Green = cut met, red = time needed."
+    : "Pacific Northwest Swimming (PNS) club results through Dec. 6, 2026. Green = cut met, red = time needed.";
 }
 updateSourceNote();
 const teamRulesBody = document.querySelector("#best-team-rules-body");
