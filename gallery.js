@@ -15,6 +15,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipNJdlI5hsPis5-Lhjbqwi7c-uvpet0YYUUuSdpq?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers and coaches beside the pool"
   },
+  { src: "assets/team/KQ1A9795.webp", link: "assets/team/KQ1A9795.webp", alt: "Renton meet · A swimmer dives toward the lane under the blue and yellow flags" },
   {
     "src": "assets/team/swim-03.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipOJjg8clLQJyrYl_FLFVy8mKisEOx3zedbtA6t7?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -30,6 +31,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipN84sjO_1WiPKIDnnuuadWw6dUL69HfcJdr_Tr9?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Swimmers and coaches watching from the pool deck"
   },
+  { src: "assets/team/KQ1A9804.webp", link: "assets/team/KQ1A9804.webp", alt: "Renton meet · A swimmer launches from the starting block as teammates watch" },
   {
     "src": "assets/team/swim-06.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipMJclb6qXHPC_prqWFH4q9rTCdMw2H3jUcHq6LV?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
@@ -50,6 +52,7 @@
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipNGS5dfr9_zELM5oeUrjTksVtffQW9VDVVXwQOl?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
     "alt": "Four teammates standing together on the pool deck"
   },
+  { src: "assets/team/KQ1A9805.webp", link: "assets/team/KQ1A9805.webp", alt: "Renton meet · A swimmer stretches forward above the water at the start of a race" },
   {
     "src": "assets/team/swim-10.jpg",
     "link": "https://photos.google.com/share/AF1QipNCtQ8Mhm5YkMqt7qgQUqDF2yvSPjTg3Pf0FvlBGYZody0rIDV1FyzFJIBO7Gk45w/photo/AF1QipMA9ajf9Dp7-Ry1eLWiJF9CoWeONFzdXwjpsSbz?key=ckdrdmxlUEtNVmo1dDNLZEw3VVhKOHU0eDh1R2hn",
