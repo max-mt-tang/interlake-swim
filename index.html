@@ -8,11 +8,11 @@
   <title>Interlake Swim &amp; Dive · 2026–27</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=donation-divider">
+  <link rel="stylesheet" href="styles.css?v=postseason-colors">
   <script src="team-data.js" defer></script>
   <script src="rich-content.js" defer></script>
   <script src="practice-reminders.js" defer></script>
-  <script src="app.js?v=winter-pika" defer></script>
+  <script src="app.js?v=postseason-colors" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to team information</a>
@@ -114,7 +114,7 @@
           <div class="view-switch" role="group" aria-label="Calendar view"><button id="view-month" type="button" aria-pressed="true">Month</button><button id="view-agenda" type="button" aria-pressed="false">Agenda</button></div>
         </div>
         <div class="calendar-subbar"><div class="cal-months" role="group" aria-label="Choose month"><button type="button" data-month="0" aria-label="Nov 2026">Nov <span>2026</span></button><button type="button" data-month="1" aria-label="Dec 2026">Dec <span>2026</span></button><button type="button" data-month="2" aria-label="Jan 2027">Jan <span>2027</span></button><button type="button" data-month="3" aria-label="Feb 2027">Feb <span>2027</span></button></div><span class="timezone-label"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"></use></svg> Pacific Time</span></div>
-        <div class="cal-legend" aria-label="Calendar event types"><span class="legend-swim"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#swimmer"></use></svg>SWIM</span><span class="legend-dive"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diver"></use></svg>DIVE</span><span class="legend-meet">Dual meet</span><span class="legend-home">Home meet</span><span class="legend-state">State</span><span class="legend-club">USA Swimming / PNS · club meet</span><span class="legend-school">No school</span></div>
+        <div class="cal-legend" aria-label="Calendar event types"><span class="legend-swim"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#swimmer"></use></svg>SWIM</span><span class="legend-dive"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#diver"></use></svg>DIVE</span><span class="legend-meet">Dual meet</span><span class="legend-home">Home meet</span><span class="legend-kingco">KingCo</span><span class="legend-district">District</span><span class="legend-state">State</span><span class="legend-club">USA Swimming / PNS · club meet</span><span class="legend-school">No school</span></div>
         <div id="month-view" class="cal-scroll"><table class="month-calendar" aria-labelledby="cal-heading"><thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody id="cal-days"></tbody></table></div>
         <div id="agenda-view" class="agenda-view" aria-labelledby="cal-heading" hidden></div>
         <details class="school-breaks"><summary>School days off this month <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg></summary><div id="cal-school-summary" class="school-summary"></div><p>No school does not automatically cancel practices or meets.</p></details>

@@ -157,13 +157,14 @@ function calendarClass(event) {
   if (event.type === 'Practice') return event.title.toLowerCase().includes('diving') ? 'dive' : 'swim';
   if (event.type === 'USA Swimming') return 'club';
   if (event.type === 'Team event') return 'team';
+  if (event.type === 'KingCo' || event.type === 'District') return event.type.toLowerCase();
   return event.type === 'Home meet' ? 'home' : event.type === 'WA State' ? 'state' : 'meet';
 }
 
 function sportBadge(event) {
   const kind = calendarClass(event);
-  const labels = { swim: 'SWIM', dive: 'DIVE', home: 'HOME MEET', meet: event.type === 'Dual meet' ? 'DUAL MEET' : event.type.toUpperCase(), state: 'STATE', team: 'TEAM EVENT', club: 'USA SWIMMING / PNS' };
-  const icons = { swim: 'swimmer', dive: 'diver', home: 'house', meet: 'map-pin', state: 'trophy', team: 'calendar-days', club: 'trophy' };
+  const labels = { swim: 'SWIM', dive: 'DIVE', home: 'HOME MEET', meet: event.type === 'Dual meet' ? 'DUAL MEET' : event.type.toUpperCase(), kingco: 'KINGCO', district: 'DISTRICT', state: 'STATE', team: 'TEAM EVENT', club: 'USA SWIMMING / PNS' };
+  const icons = { swim: 'swimmer', dive: 'diver', home: 'house', meet: 'map-pin', kingco: 'map-pin', district: 'map-pin', state: 'trophy', team: 'calendar-days', club: 'trophy' };
   const badge = el('span', null, 'sport-badge');
   if (icons[kind]) badge.append(icon(icons[kind]));
   badge.append(el('span', labels[kind]));

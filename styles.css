@@ -18,7 +18,6 @@
   --dive: #13776e;
   --meet: #344c72;
   --home: #996006;
-  --state: #087f8c;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 116px; }
@@ -158,7 +157,7 @@ html:has(.team-notice-bar) { scroll-padding-top: calc(var(--team-header-height, 
 .cal-legend { padding: 13px 26px; display: flex; flex-wrap: wrap; gap: 10px 22px; border-top: 1px solid var(--line); font-size: 10px; color: var(--muted); }
 .cal-legend > span { display: inline-flex; align-items: center; gap: 7px; }
 .cal-legend > span::before { content: ''; display: block; height: 6px; width: 6px; border-radius: 50%; background: var(--color); }
-.legend-swim { --color: var(--swim); }.legend-dive { --color: var(--dive); }.legend-meet { --color: var(--meet); }.legend-home { --color: var(--home); }.legend-state { --color: var(--state); }.legend-school { --color: #a7b1ba; }
+.legend-swim { --color: var(--swim); }.legend-dive { --color: var(--dive); }.legend-meet { --color: var(--meet); }.legend-home { --color: var(--home); }.legend-school { --color: #a7b1ba; }
 .cal-scroll { overflow-x: auto; }
 .month-calendar { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .month-calendar th { background: #f8fafb; border-block: 1px solid var(--line); color: var(--muted); font-size: 10px; font-weight: 600; padding: 11px 12px; text-align: left; text-transform: uppercase; letter-spacing: .8px; }
@@ -186,7 +185,6 @@ html:has(.team-notice-bar) { scroll-padding-top: calc(var(--team-header-height, 
 .cal-legend .legend-dive { color: #633697; }
 .meet { --event-color: var(--meet); --event-bg: #edf0f7; --event-text: #344c72; }
 .home { --event-color: var(--home); --event-bg: #fcf4e3; --event-text: #845204; }
-.state { --event-color: var(--state); --event-bg: #e4f4f2; --event-text: #12665f; }
 .agenda-view { border-top: 1px solid var(--line); }
 .agenda-day { display: grid; grid-template-columns: 72px 1fr; gap: 22px; padding: 20px 26px; border-bottom: 1px solid #e8edef; }
 .agenda-day:last-child { border-bottom: 0; }
@@ -665,23 +663,25 @@ h2 { font-size: 28px; letter-spacing: -.8px; }
 .cal-event.dive, .agenda-event.dive { --event-bg: #d9f2ed; --event-text: #12665f; --event-color: #168575; }
 .cal-event.meet, .agenda-event.meet { --event-bg: #b52e42; --event-text: #fff; --event-color: #851c2c; }
 .cal-event.home, .agenda-event.home { --event-bg: #ffd15a; --event-text: #392700; --event-color: #b66c00; }
-.cal-event.state, .agenda-event.state { --event-bg: #086c78; --event-text: #fff; --event-color: #064b53; }
+.cal-event.kingco, .agenda-event.kingco, .legend-kingco { --event-bg: #ff902e; --event-text: #381700; --event-color: #bd4800; }
+.cal-event.district, .agenda-event.district, .legend-district { --event-bg: #ffed49; --event-text: #332900; --event-color: #b79200; }
+.cal-event.state, .agenda-event.state, .legend-state { --event-bg: #302e87; --event-text: #fff; --event-color: #191753; }
 .cal-event.club, .agenda-event.club { --event-bg: #e9ddf7; --event-text: #4b2675; --event-color: #814bb0; }
-.cal-event:is(.meet,.home,.state) { padding: 9px 8px; box-shadow: 0 2px 4px #102b461a; }
+.cal-event:is(.meet,.home,.kingco,.district,.state) { padding: 9px 8px; box-shadow: 0 2px 4px #102b461a; }
 .cal-event.club { padding: 9px 8px; }
 .cal-event.club > span:not(.sport-badge):not(.cal-overlap) { font-size: 11px; font-weight: 700; }
 .cal-overlap, .agenda-overlap { display: block; margin-top: 5px; color: #8c3a0c; font-size: 10px; font-weight: 800; }
 .cal-event.meet .cal-overlap, .cal-event.state .cal-overlap, .agenda-event.meet .agenda-overlap, .agenda-event.state .agenda-overlap { color: #fff; }
-.cal-event:is(.meet,.home,.state) > span:not(.sport-badge):not(.cal-overlap) { font-size: 12px; font-weight: 750; }
-.agenda-event:is(.meet,.home,.state) .agenda-time, .agenda-event:is(.meet,.home,.state) .agenda-location { color: inherit; opacity: 1; }
+.cal-event:is(.meet,.home,.kingco,.district,.state) > span:not(.sport-badge):not(.cal-overlap) { font-size: 12px; font-weight: 750; }
+.agenda-event:is(.meet,.home,.kingco,.district,.state) .agenda-time, .agenda-event:is(.meet,.home,.kingco,.district,.state) .agenda-location { color: inherit; opacity: 1; }
 .sport-badge { flex-wrap: wrap; }
 .sport-badge .senior-label { padding: 2px 4px; border: 1px solid currentColor; border-radius: 3px; }
-.cal-legend .legend-meet, .cal-legend .legend-home, .cal-legend .legend-state, .cal-legend .legend-club { padding: 4px 9px; border-radius: 4px; font-weight: 750; }
+.cal-legend :is(.legend-meet,.legend-home,.legend-kingco,.legend-district,.legend-state,.legend-club) { padding: 4px 9px; border-radius: 4px; font-weight: 750; }
 .cal-legend .legend-meet { background: #b52e42; color: white; }
 .cal-legend .legend-home { background: #ffd15a; color: #392700; }
-.cal-legend .legend-state { background: #086c78; color: white; }
+.cal-legend :is(.legend-kingco,.legend-district,.legend-state) { background: var(--event-bg); color: var(--event-text); }
 .cal-legend .legend-club { background: #e9ddf7; color: #4b2675; }
-.cal-legend .legend-meet::before, .cal-legend .legend-home::before, .cal-legend .legend-state::before, .cal-legend .legend-club::before { display: none; }
+.cal-legend :is(.legend-meet,.legend-home,.legend-kingco,.legend-district,.legend-state,.legend-club)::before { display: none; }
 .cal-event:focus-visible, .agenda-event:focus-visible { outline: 3px solid #102b46; outline-offset: 3px; }
 
 .pool-map-link { color: #175f88; text-decoration: underline; text-underline-offset: 3px; }
