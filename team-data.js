@@ -29,6 +29,50 @@ const LOCAL_UPDATES = [
 ];
 
 const LOCAL_EVENTS = [
+{
+  "published": "TRUE",
+  "date": "2027-02-05",
+  "time": "",
+  "end_time": "",
+  "type": "KingCo",
+  "title": "KingCo prelims · Estimated",
+  "location": "Venue to be confirmed",
+  "notes": "Estimated planning date for the 2026–27 boys postseason; not yet confirmed for Interlake. Dates, session times, venue, and qualification details must be confirmed with Coach Eberth. Based on the expected KingCo / Sea-King postseason weekends before State on February 19–20.",
+  "link": ""
+},
+{
+  "published": "TRUE",
+  "date": "2027-02-06",
+  "time": "",
+  "end_time": "",
+  "type": "KingCo",
+  "title": "KingCo finals · Estimated",
+  "location": "Venue to be confirmed",
+  "notes": "Estimated planning date for the 2026–27 boys postseason; not yet confirmed for Interlake. Dates, session times, venue, and qualification details must be confirmed with Coach Eberth. Based on the expected KingCo / Sea-King postseason weekends before State on February 19–20.",
+  "link": ""
+},
+{
+  "published": "TRUE",
+  "date": "2027-02-12",
+  "time": "",
+  "end_time": "",
+  "type": "District",
+  "title": "District prelims · Estimated",
+  "location": "Venue to be confirmed",
+  "notes": "Estimated planning date for the 2026–27 boys postseason; not yet confirmed for Interlake. Dates, session times, venue, and qualification details must be confirmed with Coach Eberth. Based on the expected KingCo / Sea-King postseason weekends before State on February 19–20.",
+  "link": ""
+},
+{
+  "published": "TRUE",
+  "date": "2027-02-13",
+  "time": "",
+  "end_time": "",
+  "type": "District",
+  "title": "District finals · Estimated",
+  "location": "Venue to be confirmed",
+  "notes": "Estimated planning date for the 2026–27 boys postseason; not yet confirmed for Interlake. Dates, session times, venue, and qualification details must be confirmed with Coach Eberth. Based on the expected KingCo / Sea-King postseason weekends before State on February 19–20.",
+  "link": ""
+},
   {
     "published": "TRUE",
     "date": "2026-11-23",

@@ -588,20 +588,14 @@ function renderMeets() {
 function renderPostseason() {
   const target = $('#postseason-rows');
   target.replaceChildren();
-  for (const title of ['KingCo championships', 'District championships']) {
-    const row = el('tr');
-    row.append(el('th', title), el('td', 'To be confirmed'), el('td', 'Awaiting the official schedule'));
-    row.firstChild.scope = 'row';
-    target.append(row);
-  }
-  for (const event of events.filter(item => item.type === 'WA State')) {
+  for (const event of events.filter(item => ['KingCo', 'District', 'WA State'].includes(item.type))) {
     const row = el('tr');
     const title = el('th', event.title.replace(' · 3A boys swim & dive', ' · 3A'));
     title.scope = 'row';
     const when = el('td');
     when.append(el('strong', date(event.date)), el('span', time(event.time), 'cell-detail'));
     const location = el('td');
-    location.append(poolLink(event.location));
+    location.append(event.location === 'Venue to be confirmed' ? el('span', event.location) : poolLink(event.location));
     location.append(action('Event details', () => showCalendarEvent(event)));
     row.append(title, when, location);
     target.append(row);
@@ -705,7 +699,7 @@ async function init() {
   $('#status').textContent = failed
     ? 'The live schedule could not load. Confirm later changes with the coach.'
     : !TEAM_CONFIG.scheduleCsvUrl
-      ? 'Schedule updated Dec. 13, 2026 · All times Pacific · Confirm later changes with the coach.'
+      ? 'Schedule updated Dec. 23, 2026 · All times Pacific · Confirm later changes with the coach.'
       : 'Live schedule · All times Pacific · Refresh for the latest changes.';
   $('#editor').hidden = false;
   const editorLink = el('a', 'Sign in to post updates', 'text-button');
