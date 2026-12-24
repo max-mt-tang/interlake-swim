@@ -290,7 +290,7 @@ function bestTimeCell(row, best) {
     report.href = best.source;
     report.target = "_blank";
     report.rel = "noopener noreferrer";
-    report.title = `View ${best.meet} results, page ${best.page}`;
+    report.title = `View ${best.meet} results${best.page ? `, page ${best.page}` : ""}`;
     report.append(date);
     td.append(time, report);
   } else td.append(time, date);
