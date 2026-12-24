@@ -335,7 +335,7 @@ const LOCAL_EVENTS = [
     "title": "Interlake vs. Inglemoor",
     "location": "Juan Pool",
     "notes": "Wednesday · 3:00–5:00 PM meet at Juanita Pool.\nBus departure: 1:50 PM.\nNo swim practice at Edgebrook that day.",
-    "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVURVpWQkdPNTBPTFBMVU1HRks3RUY2SkU0OS4u",
+    "link": "",
     "meet_day_details": [
       ["Bus Departure", "1:50 PM"]
     ]
@@ -404,7 +404,7 @@ const LOCAL_EVENTS = [
     "title": "Interlake vs. Liberty",
     "location": "Boehm Pool",
     "notes": "Thursday · 4:00–6:00 PM meet at Boehm Pool.\nBus departure: 3:00 PM.\nNo swim practice at Edgebrook that day.",
-    "link": "",
+    "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OUFKmQZ8HkmAmHkAbVdd4NW0wze9h95Ivctw9NN0cZVUNUs1QksxNk1KVVIzUFVDMFcyUEtSMFdQTC4u",
     "meet_day_details": [
       ["Bus Departure", "3:00 PM"]
     ]
