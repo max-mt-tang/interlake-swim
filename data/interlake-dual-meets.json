@@ -189,6 +189,270 @@
           "eventNumber": 11
         }
       ]
+    },
+    {
+      "id": "interlake-inglemoor-2026-12-16",
+      "date": "2026-12-16",
+      "title": "Interlake vs. Inglemoor (12/16)",
+      "pdf": "https://streamline.hajos.app/meets/205",
+      "sourceType": "Streamline final results",
+      "score": {
+        "Interlake": 78,
+        "Inglemoor": 75
+      },
+      "results": [
+        {
+          "name": "Noah Bird",
+          "grade": "JR",
+          "event": "Y:200:1",
+          "centiseconds": 12761,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 2
+        },
+        {
+          "name": "Hanjun Wang",
+          "grade": "FR",
+          "event": "Y:200:1",
+          "centiseconds": 13279,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 2
+        },
+        {
+          "name": "Kevin Liu",
+          "grade": "SO",
+          "event": "Y:200:5",
+          "centiseconds": 13470,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 3
+        },
+        {
+          "name": "Hanjun Wang",
+          "grade": "FR",
+          "event": "Y:50:1",
+          "centiseconds": 2563,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "Mateo Lopez Silva",
+          "grade": "SO",
+          "event": "Y:50:1",
+          "centiseconds": 2695,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "Jonah Krummes",
+          "grade": "FR",
+          "event": "Y:50:1",
+          "centiseconds": 3095,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "Nathan Dugan",
+          "grade": "JR",
+          "event": "Y:50:1",
+          "centiseconds": 2798,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "Ayden Ganji",
+          "grade": "SO",
+          "event": "Y:50:1",
+          "centiseconds": 3087,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "Anders Darboe",
+          "grade": "FR",
+          "event": "Y:50:1",
+          "centiseconds": 3193,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "James Kroon",
+          "grade": "SO",
+          "event": "Y:50:1",
+          "centiseconds": 3349,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 4
+        },
+        {
+          "name": "Andrew Liang",
+          "grade": "JR",
+          "event": "Y:100:4",
+          "centiseconds": 6195,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 6
+        },
+        {
+          "name": "Noah Bird",
+          "grade": "JR",
+          "event": "Y:100:1",
+          "centiseconds": 5955,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 7
+        },
+        {
+          "name": "Nathan Dugan",
+          "grade": "JR",
+          "event": "Y:100:1",
+          "centiseconds": 6082,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 7
+        },
+        {
+          "name": "Mateo Lopez Silva",
+          "grade": "SO",
+          "event": "Y:100:1",
+          "centiseconds": 6162,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 7
+        },
+        {
+          "name": "Andrew Liang",
+          "grade": "JR",
+          "event": "Y:100:2",
+          "centiseconds": 5972,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 10
+        },
+        {
+          "name": "Adam Yang",
+          "grade": "FR",
+          "event": "Y:100:2",
+          "centiseconds": 7798,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 10
+        },
+        {
+          "name": "Kevin Liu",
+          "grade": "SO",
+          "event": "Y:100:3",
+          "centiseconds": 6502,
+          "exhibition": false,
+          "page": null,
+          "eventNumber": 11
+        },
+        {
+          "name": "Ayden Ganji",
+          "grade": "SO",
+          "event": "Y:100:3",
+          "centiseconds": 8515,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 11
+        },
+        {
+          "name": "Adam Yang",
+          "grade": "FR",
+          "event": "Y:100:3",
+          "centiseconds": 9108,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 11
+        },
+        {
+          "name": "James Kroon",
+          "grade": "SO",
+          "event": "Y:100:3",
+          "centiseconds": 9402,
+          "exhibition": true,
+          "page": null,
+          "eventNumber": 11
+        }
+      ],
+      "relays": [
+        {
+          "eventNumber": 1,
+          "name": "200 Medley Relay",
+          "team": "A",
+          "centiseconds": 11299,
+          "swimmers": [
+            "Andrew Liang",
+            "Kevin Liu",
+            "Hanjun Wang",
+            "Adam Yang"
+          ]
+        },
+        {
+          "eventNumber": 1,
+          "name": "200 Medley Relay",
+          "team": "B",
+          "status": "DQ",
+          "swimmers": [
+            "Jonah Krummes",
+            "Ayden Ganji",
+            "Nathan Dugan",
+            "Mateo Lopez Silva"
+          ]
+        },
+        {
+          "eventNumber": 9,
+          "name": "200 Free Relay",
+          "team": "A",
+          "centiseconds": 10418,
+          "swimmers": [
+            "Andrew Liang",
+            "Hanjun Wang",
+            "Kevin Liu",
+            "Noah Bird"
+          ]
+        },
+        {
+          "eventNumber": 9,
+          "name": "200 Free Relay",
+          "team": "B",
+          "centiseconds": 12792,
+          "swimmers": [
+            "Nathan Dugan",
+            "Jonah Krummes",
+            "Anders Darboe",
+            "James Kroon"
+          ]
+        },
+        {
+          "eventNumber": 12,
+          "name": "400 Free Relay",
+          "team": "A",
+          "centiseconds": 26622,
+          "swimmers": [
+            "Noah Bird",
+            "Mateo Lopez Silva",
+            "Adam Yang",
+            "Ayden Ganji"
+          ]
+        }
+      ],
+      "diving": [
+        {
+          "eventNumber": 5,
+          "name": "Anders Darboe",
+          "grade": "FR",
+          "score": 172.1,
+          "points": 6
+        }
+      ]
     }
   ],
   "swimmers": {
@@ -213,6 +477,14 @@
           "meetId": "interlake-bellevue-2026-12-01",
           "source": "assets/results/interlake-vs-bellevue-2026-12-01.pdf",
           "page": 1
+        },
+        "Y:100:1": {
+          "centiseconds": 5955,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
         }
       }
     },
@@ -247,12 +519,12 @@
       "source": "Interlake dual-meet results",
       "bests": {
         "Y:200:5": {
-          "centiseconds": 14400,
-          "date": "2026-12-01",
-          "meet": "Interlake vs. Bellevue (12/1)",
-          "meetId": "interlake-bellevue-2026-12-01",
-          "source": "assets/results/interlake-vs-bellevue-2026-12-01.pdf",
-          "page": 1
+          "centiseconds": 13470,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
         },
         "Y:100:3": {
           "centiseconds": 6252,
@@ -357,6 +629,14 @@
           "meetId": "interlake-bellevue-2026-12-01",
           "source": "assets/results/interlake-vs-bellevue-2026-12-01.pdf",
           "page": 1
+        },
+        "Y:200:1": {
+          "centiseconds": 13279,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
         }
       }
     },
@@ -405,6 +685,22 @@
           "meetId": "interlake-bellevue-2026-12-01",
           "source": "assets/results/interlake-vs-bellevue-2026-12-01.pdf",
           "page": 1
+        },
+        "Y:100:2": {
+          "centiseconds": 7798,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        },
+        "Y:100:3": {
+          "centiseconds": 9108,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
         }
       }
     },
@@ -423,12 +719,140 @@
           "page": 1
         },
         "Y:100:2": {
-          "centiseconds": 6335,
-          "date": "2026-12-01",
-          "meet": "Interlake vs. Bellevue (12/1)",
-          "meetId": "interlake-bellevue-2026-12-01",
-          "source": "assets/results/interlake-vs-bellevue-2026-12-01.pdf",
-          "page": 2
+          "centiseconds": 5972,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        }
+      }
+    },
+    "dd4a12165057fc6a2bf47e41": {
+      "name": "Mateo Lopez Silva",
+      "sex": "M",
+      "team": "Interlake High School · Dual meets",
+      "source": "Interlake dual-meet results",
+      "bests": {
+        "Y:50:1": {
+          "centiseconds": 2695,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        },
+        "Y:100:1": {
+          "centiseconds": 6162,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        }
+      }
+    },
+    "e8335c94f781916cbb15e27d": {
+      "name": "Jonah Krummes",
+      "sex": "M",
+      "team": "Interlake High School · Dual meets",
+      "source": "Interlake dual-meet results",
+      "bests": {
+        "Y:50:1": {
+          "centiseconds": 3095,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        }
+      }
+    },
+    "84fe094c8b9062e350187e00": {
+      "name": "Nathan Dugan",
+      "sex": "M",
+      "team": "Interlake High School · Dual meets",
+      "source": "Interlake dual-meet results",
+      "bests": {
+        "Y:50:1": {
+          "centiseconds": 2798,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        },
+        "Y:100:1": {
+          "centiseconds": 6082,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        }
+      }
+    },
+    "7775c2d300a145191d181a0a": {
+      "name": "Ayden Ganji",
+      "sex": "M",
+      "team": "Interlake High School · Dual meets",
+      "source": "Interlake dual-meet results",
+      "bests": {
+        "Y:50:1": {
+          "centiseconds": 3087,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        },
+        "Y:100:3": {
+          "centiseconds": 8515,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        }
+      }
+    },
+    "8a793cd8c4f335548f4af252": {
+      "name": "Anders Darboe",
+      "sex": "M",
+      "team": "Interlake High School · Dual meets",
+      "source": "Interlake dual-meet results",
+      "bests": {
+        "Y:50:1": {
+          "centiseconds": 3193,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        }
+      }
+    },
+    "151a7b4a037abc8345e2f43e": {
+      "name": "James Kroon",
+      "sex": "M",
+      "team": "Interlake High School · Dual meets",
+      "source": "Interlake dual-meet results",
+      "bests": {
+        "Y:50:1": {
+          "centiseconds": 3349,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
+        },
+        "Y:100:3": {
+          "centiseconds": 9402,
+          "date": "2026-12-16",
+          "meet": "Interlake vs. Inglemoor (12/16)",
+          "meetId": "interlake-inglemoor-2026-12-16",
+          "source": "https://streamline.hajos.app/meets/205",
+          "page": null
         }
       }
     }
