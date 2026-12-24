@@ -1,5 +1,11 @@
 // Published team information and optional public Google Sheets feeds.
 const LOCAL_MEET_RESULTS = [{
+  id: 'interlake-inglemoor-2026-12-16', local: true, published: 'TRUE', date: '2026-12-16',
+  title: 'Interlake vs. Inglemoor (12/16)', category: 'Meet results',
+  body: 'Final team score: Interlake 78, Inglemoor 75. Individual swim times are available in Best Times under WIAA meets. The full report includes relays and diving.',
+  link: 'https://streamline.hajos.app/meets/205',
+  link_label: 'View official meet results'
+}, {
   id: 'interlake-bellevue-2026-12-01', local: true, published: 'TRUE', date: '2026-12-01',
   title: 'Interlake vs. Bellevue (12/1)', category: 'Meet results',
   body: 'Final team score: Bellevue 114, Interlake 54. Individual Interlake swim times from this report are available in Best Times under Interlake dual meets.',
